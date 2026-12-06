@@ -27,7 +27,9 @@ def main():
 
     l_obj = next((x for x in lf17 if x["id"] == args.layout), lf17[0])
     s_obj = next((x for x in st18 if x["id"] == args.style), {"id": "CUSTOM_REF", "name": "用户上传自定义垫图", "mood": "严格跟随用户垫图 Style DNA", "color_role": "遵循垫图主色/强调色角色"})
-    zone = sz.get(args.platform, sz["P-XHS"])
+    if args.platform not in sz:
+        ap.error("该平台缺少阶段二安全区坐标")
+    zone = sz[args.platform]
     render_track = args.track_override or l_obj["default_track"]
 
     avoid_desc = "；".join(a.get("name", "") + (f"({a.get('note','')})" if a.get("note") else "") for a in zone["avoid_zones"])
@@ -47,7 +49,7 @@ def main():
         )
     else:
         prompt = (
-            f"【Track V2 · GPT 垫图生成无字留白底图 + 程序精准压字（100% 零乱码）】\n"
+            f"【Track V2 · GPT 垫图生成无字留白底图 + 程序精准压字】\n"
             f"1. 画幅与平台：{args.platform}（比例 {zone['aspect']}，目标分辨率 {zone['canvas']}）。\n"
             f"2. 参考垫图与风格 DNA（{s_obj['id']} {s_obj['name']}）：严格复刻垫图的背景纹理、光影氛围、配色角色（{s_obj['color_role']}）与视觉装饰语言。\n"
             f"3. 关键指令（NO TEXT）：**画面中绝对不要生成任何汉字、字母、数字、Logo 或水印！**\n"

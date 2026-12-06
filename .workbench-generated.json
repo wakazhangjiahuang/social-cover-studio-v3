@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "revision": "3d72a41a5da51f0a07ea375c63b8bae1f7c7b6829e458ae85c79110bddbd30ba",
+  "files": [
+    ".nojekyll",
+    "domains/GOLD-01.md",
+    "domains/SCV3-ARCH.md",
+    "domains/SCV3-EXEC.md",
+    "domains/SCV3-FACTS.md",
+    "domains/SCV3-JUDGE.md",
+    "domains/SCV3-ROUTE.md",
+    "domains/SCV3-STYLES.md",
+    "index.html",
+    "knowledge.json",
+    "registries/bundle.js",
+    "registries/index.json",
+    "registries/items/GOLD-01.json",
+    "registries/items/SCV3-ARCH.json",
+    "registries/items/SCV3-EXEC.json",
+    "registries/items/SCV3-FACTS.json",
+    "registries/items/SCV3-JUDGE.json",
+    "registries/items/SCV3-ROUTE.json",
+    "registries/items/SCV3-STYLES.json",
+    "workbench.config.json",
+    "workbench/content.html",
+    "workbench/library.html",
+    "workbench/sop-preview.html"
+  ]
+}

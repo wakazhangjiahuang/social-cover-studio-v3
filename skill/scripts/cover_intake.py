@@ -49,6 +49,7 @@ def main():
     ap.add_argument("--layout", required=True)
     ap.add_argument("--evidence", default="L3", choices=["L1", "L2", "L3", "L4", "L5"])
     ap.add_argument("--fact", default="")
+    ap.add_argument("--fact-card-stdin", action="store_true", help="Read the exact edited fact card from stdin")
     args = ap.parse_args()
 
     root = get_kb_root()
@@ -78,6 +79,9 @@ def main():
     extra = pathlib.Path(args.fact).read_text(encoding="utf-8").strip() if (args.fact and os.path.isfile(args.fact)) else args.fact
     full_fact = base_fact + (f"\n\n【本轮补充事实】\n{extra}" if extra else "")
     full_fact += f"\n\n【本周外部热词与客户原问】\n热词：{'、'.join(ext.get('hot_keywords', []))}\n原问：{' / '.join(ext.get('real_buyer_questions', []))}"
+
+    if args.fact_card_stdin:
+        full_fact = sys.stdin.read()
 
     q_ids = p_obj["q_ids"] + g_obj["q_ids"] + l_obj["q_ids"]
     dynamic_6q = [{"id": qid, **jev24[qid]} for qid in q_ids]

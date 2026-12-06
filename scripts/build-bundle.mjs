@@ -25,7 +25,6 @@ for (const name of fs.readdirSync(path.join(root, 'tracks')).sort()) {
 
 const bundle = {
   version: '3.0.0',
-  builtAt: new Date().toISOString(),
   platforms8: readJson('kernel/blocks/platform_surfaces_8.json'),
   layouts17: readJson('kernel/blocks/layout_families_17.json'),
   coverMenu: readJson('kernel/blocks/cover_formulas_menu.json'),

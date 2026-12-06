@@ -46,6 +46,18 @@
   .pill-g { background: #F0FDF4; color: #065F46; }
   .pill-r { background: #FEF2F2; color: #991B1B; }
   .pill-t { background: #F0FDFA; color: #0F766E; }
+  .site-links { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+  .site-links a { color: #E0E7FF; text-underline-offset: 3px; }
+  .handoff-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .handoff-tools input { width: min(100%, 20rem); }
+  .confirmation { display: flex; gap: 7px; align-items: center; }
+  .confirmation input { width: auto; }
+  pre { overflow-wrap: anywhere; }
+  @media (max-width: 570px) {
+    main { padding-inline: 12px; }
+    .row2, .row3 { grid-template-columns: 1fr; }
+    nav { padding-inline: 8px; }
+  }
   .style-card { border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px; background: #F8FAFC; font-size: 13px; }
 </style>
 </head>
@@ -55,7 +67,11 @@
     <h1>Social Cover Studio V3.0 · 两阶段封面决策与同风格出图工作台</h1>
     <div class="sub">阶段一（四权分立锁主副标） → LOCKED_COPY → 阶段二（GPT 垫图 DNA + V1/V2 双轨出图 + 安全区 &amp; OCR 核字）</div>
   </div>
-  <div id="metaStats" class="sub"></div>
+  <div class="site-links">
+    <a href="../">知识库首页</a><a href="./library.html">知识检索</a><a href="./library.html#id=GOLD-01">金标案例</a>
+    <a href="https://github.com/wakazhangjiahuang/social-cover-studio-v3">GitHub 维护入口</a>
+    <div id="metaStats" class="sub"></div>
+  </div>
 </header>
 
 <nav>
@@ -73,11 +89,11 @@
         <h2>Step 1–2 · 行业建卡 + 8 平台入口 × 商业目标 × 17 结构家族</h2>
         <div class="row3">
           <div>
-            <label>行业数据包（共享口播 6 行业）</label>
+            <label for="selTrack">行业数据包（共享口播 6 行业）</label>
             <select id="selTrack" onchange="loadTrackDefaults()"></select>
           </div>
           <div>
-            <label>证据等级（主张边界）</label>
+            <label for="selEvidence">证据等级（主张边界）</label>
             <select id="selEvidence" onchange="onRouteChange()">
               <option value="L1">L1 趋势研究</option>
               <option value="L2">L2 样机/原型示意</option>
@@ -87,32 +103,37 @@
             </select>
           </div>
           <div>
-            <label>默认推荐出图轨</label>
+            <label for="inpRenderTrack">默认推荐出图轨</label>
             <input id="inpRenderTrack" readonly style="background:#F1F5F9;font-weight:700;">
           </div>
         </div>
         <div class="row3">
           <div>
-            <label>① 发布平台入口（8 选 1）</label>
+            <label for="selPlatform">① 发布平台入口（8 选 1）</label>
             <select id="selPlatform" onchange="onRouteChange()"></select>
           </div>
           <div>
-            <label>② 商业目标（4 选 1）</label>
+            <label for="selGoal">② 商业目标（4 选 1）</label>
             <select id="selGoal" onchange="onRouteChange()"></select>
           </div>
           <div>
-            <label>③ 封面结构家族（17 选 1）</label>
+            <label for="selLayout">③ 封面结构家族（17 选 1）</label>
             <select id="selLayout" onchange="onRouteChange()"></select>
           </div>
         </div>
         <div id="conflictBox"></div>
         <div id="hookPreview" class="alert alert-info" style="font-size:12.5px;"></div>
-        <label>《1 页事实卡》（已自动加载行业真相与本周热词，可补充当轮真实素材）</label>
-        <textarea id="txtFact" style="min-height:175px;"></textarea>
+        <label for="txtFact">《1 页事实卡》（已自动加载行业真相与本周热词，可补充当轮真实素材）</label>
+        <textarea id="txtFact" maxlength="24000" style="min-height:175px;"></textarea>
         <button class="btn" onclick="buildWriterPrompt()">一键拼装「阶段一进攻起标 Prompt」</button>
+        <div class="handoff-tools">
+          <button class="btn btn-sec" type="button" id="exportSkillRequest">下载 Skill 请求 JSON</button>
+          <div><label for="importSkillResult">导入 Skill 结果 JSON</label><input id="importSkillResult" type="file" accept=".json,application/json"></div>
+        </div>
+        <p class="sub" role="status" id="handoffStatus"></p>
       </div>
       <div class="box">
-        <h2>进攻起标脑 Prompt（System 1 · 已卸载长合规表 · 带入 Top 2 改标差分）</h2>
+        <h2>进攻起标脑 Prompt（System 1 · 带入两条最相关改标差分）</h2>
         <pre id="outWriterPrompt">点击左侧按钮生成可直接粘贴给起标模型的纯净 Prompt...</pre>
         <button class="btn btn-ok" onclick="copyPre('outWriterPrompt')">复制进攻起标 Prompt</button>
       </div>
@@ -134,9 +155,10 @@
             <input id="chkSub" placeholder="粘贴候选副标题...">
           </div>
         </div>
-        <label>粘贴 A / B / C 三组候选完整文案（用于生成独立盲审 Prompt）</label>
+        <label for="chkCandidates">粘贴 A / B / C 三组候选完整文案（用于生成独立盲审 Prompt）</label>
         <textarea id="chkCandidates" style="min-height:175px;" placeholder="把起标脑产出的 A / B / C 三组方案粘贴到这里..."></textarea>
         <button class="btn" onclick="runHardGateUI()">运行代码硬查 + 生成独立盲审 Prompt</button>
+        <label class="confirmation"><input type="checkbox" id="confirmReview">该组主副标题已通过独立盲审并由我确认</label>
         <button class="btn btn-teal" onclick="lockCopyToPhase2()">人审确认 → 锁字（LOCKED_COPY）送入阶段二</button>
         <div id="hardGateResult"></div>
       </div>
@@ -155,21 +177,21 @@
         <h2>Step 5–6 · 阶段二 GPT 垫图 + 风格 DNA + V1/V2 双轨出图编译</h2>
         <div class="row2">
           <div>
-            <label>锁定主标题（LOCKED_COPY · 只读契约）</label>
-            <input id="p2Main" placeholder="从 Tab 2 锁字传入，或手动粘贴已确认主标题...">
+            <label for="p2Main">锁定主标题（LOCKED_COPY · 只读契约）</label>
+            <input id="p2Main" readonly placeholder="从阶段一人审锁字传入">
           </div>
           <div>
-            <label>锁定副标题（LOCKED_COPY · 只读契约）</label>
-            <input id="p2Sub" placeholder="从 Tab 2 锁字传入，或手动粘贴已确认副标题...">
+            <label for="p2Sub">锁定副标题（LOCKED_COPY · 只读契约）</label>
+            <input id="p2Sub" readonly placeholder="从阶段一人审锁字传入">
           </div>
         </div>
         <div class="row2">
           <div>
-            <label>参考风格选择（18 套预设或自定义垫图）</label>
+            <label for="selStyle">参考风格选择（18 套预设或自定义垫图）</label>
             <select id="selStyle"></select>
           </div>
           <div>
-            <label>双轨出图模式（自动按结构家族推荐，可切换）</label>
+            <label for="selRenderMode">双轨出图模式（自动按结构家族推荐，可切换）</label>
             <select id="selRenderMode">
               <option value="AUTO">自动路由（推荐：文字密集自动切 V2 零乱码）</option>
               <option value="V1_GPT_DIRECT_REF">强制 Track V1：GPT 垫图端到端直出</option>
@@ -177,7 +199,7 @@
             </select>
           </div>
         </div>
-        <label>本轮主视觉主体描述（真实作品 / 实景 / 商品 / 界面）</label>
+        <label for="p2Subject">本轮主视觉主体描述（真实作品 / 实景 / 商品 / 界面）</label>
         <input id="p2Subject" placeholder="例如：北美客户婴童浴巾真实印花打样特写，自然柔光，右侧留白放文字">
         <div id="safeZoneBox" class="alert alert-info" style="font-size:12.5px;"></div>
         <button class="btn" onclick="compilePhase2Prompt()">一键编译「阶段二双轨出图 Prompt + 独立视觉质检 Prompt」</button>
@@ -198,11 +220,11 @@
     <div class="grid2">
       <div class="box">
         <h2>30 秒沉淀「人工改标差分」→ 追加进 corpus/cover_edit_pairs.jsonl</h2>
-        <label>AI 烂主副标原句</label>
+        <label for="diffBad">AI 烂主副标原句</label>
         <textarea id="diffBad" style="min-height:65px;" placeholder="粘贴 AI 写的教材腔/空洞主副标题..."></textarea>
-        <label>人工改好的高点击主副标</label>
+        <label for="diffGood">人工改好的高点击主副标</label>
         <textarea id="diffGood" style="min-height:65px;" placeholder="粘贴你亲手改锋利的主副标题..."></textarea>
-        <label>一句话改因</label>
+        <label for="diffReason">一句话改因</label>
         <input id="diffReason" placeholder="例如：砍掉4步检查作业副标，换成具体品类与客单结果">
         <button class="btn" onclick="makeDiffJsonl()">生成标准 JSONL 记录</button>
         <pre id="outDiffJsonl" style="margin-top:12px; min-height:80px;"></pre>
@@ -223,6 +245,89 @@
 <script src="./data-bundle.js"></script>
 <script>
 const KB = window.COVER_KB;
+const field = id => document.getElementById(id);
+const routeFields = { track: 'selTrack', platform: 'selPlatform', goal: 'selGoal', layout: 'selLayout', evidence: 'selEvidence' };
+let activeAsset = null;
+let lockedCopy = null;
+
+function invalidateLock() {
+  lockedCopy = null;
+  field('confirmReview').checked = false;
+  field('p2Main').value = '';
+  field('p2Sub').value = '';
+  field('outPhase2Prompt').textContent = '待阶段一硬门禁、独立盲审和人审锁字。';
+  field('outVisualJudge').textContent = '';
+}
+
+function loadExample() {
+  const asset = new URLSearchParams(location.search).get('asset');
+  const example = KB.corpus.golden.find(item => item.id === asset);
+  const diff = KB.corpus.editPairs.find(item => item.human_good_cover.includes(example?.cover_main ?? '\0'));
+  if (!example || !diff) return;
+  activeAsset = example.id;
+  field('selTrack').value = example.track;
+  field('selPlatform').value = example.platform;
+  field('selGoal').value = example.goal;
+  field('selLayout').value = diff.layout;
+  if (asset === 'GOLD-01') field('selEvidence').value = 'L5';
+  field('chkMain').value = example.cover_main;
+  field('chkSub').value = example.cover_sub;
+  loadTrackDefaults();
+  field('handoffStatus').textContent = `已载入 ${asset} 的事实卡与原始候选。锁字需在阶段一确认。`;
+}
+
+function exportSkillRequest() {
+  const fact_card = field('txtFact').value;
+  if (!fact_card.trim() || fact_card.length > 24000) {
+    field('handoffStatus').textContent = '请填写 1 至 24000 个字符的事实卡。';
+    return;
+  }
+  const request = { schema: 'social-cover-studio-v3/workbench-request', version: 1,
+    asset_id: activeAsset, route: getRoute(), fact_card };
+  const url = URL.createObjectURL(new Blob([JSON.stringify(request, null, 2) + '\n'], { type: 'application/json' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'workbench-request.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  field('handoffStatus').textContent = '已导出当前路由与事实卡。';
+}
+
+async function importSkillResult(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    if (file.size > 250000) throw Error('文件超出 250 KB。');
+    const result = JSON.parse(await file.text());
+    const ready = result.status === 'READY';
+    if (result.schema !== 'social-cover-studio-v3/skill-result' || result.version !== 1 ||
+        (!ready && result.status !== 'BLOCKED_BY_CONFLICT') ||
+        typeof result.fact_card !== 'string' || result.fact_card.length > 24000 ||
+        (result.asset_id != null && typeof result.asset_id !== 'string') ||
+        (ready && typeof result.rendered_phase1_writer_prompt !== 'string') ||
+        !Object.entries(routeFields).every(([name, id]) =>
+          [...field(id).options].some(option => option.value === result.route?.[name]))) {
+      throw Error('请选择本项目 Skill 返回的版本 1 JSON。');
+    }
+    invalidateLock();
+    activeAsset = result.asset_id ?? null;
+    const example = KB.corpus.golden.find(item => item.id === activeAsset);
+    field('chkMain').value = example?.cover_main ?? '';
+    field('chkSub').value = example?.cover_sub ?? '';
+    field('chkCandidates').value = '';
+    field('hardGateResult').textContent = '';
+    field('outJudgePrompt').textContent = '待本轮标题硬门禁。';
+    for (const [name, id] of Object.entries(routeFields)) field(id).value = result.route[name];
+    field('txtFact').value = result.fact_card;
+    onRouteChange();
+    field('outWriterPrompt').textContent = ready ? result.rendered_phase1_writer_prompt : '路由冲突，请查看提示并调整。';
+    field('handoffStatus').textContent = ready ? `已导入 Skill 编译结果${activeAsset ? ' · ' + activeAsset : ''}。` : '已导入冲突结果。';
+  } catch (error) {
+    field('handoffStatus').textContent = `导入失败：${error.message}`;
+  } finally {
+    event.target.value = '';
+  }
+}
 
 function switchTab(id, btn) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
@@ -233,12 +338,12 @@ function switchTab(id, btn) {
 
 function init() {
   document.getElementById('metaStats').textContent =
-    `V${KB.version} | ${Object.keys(KB.tracks).length} 赛道 | ${KB.styles18.styles.length} 风格DNA | ${KB.corpus.golden.length} 金标 / ${KB.corpus.negative.length} 反例`;
+    `V${KB.version} | ${Object.keys(KB.tracks).filter(id => !id.startsWith('_')).length} 赛道 | ${KB.styles18.styles.length} 风格DNA | ${KB.corpus.golden.length} 金标 / ${KB.corpus.negative.length} 反例`;
 
   const fill = (id, arr, fn) => {
     document.getElementById(id).innerHTML = arr.map(x => `<option value="${x.id}">${fn(x)}</option>`).join('');
   };
-  fill('selTrack', Object.values(KB.tracks), x => x.id);
+  fill('selTrack', Object.values(KB.tracks).filter(x => !x.id.startsWith('_')), x => x.id);
   fill('selPlatform', KB.platforms8.platforms, x => `${x.id} · ${x.name} (${x.ratio})`);
   fill('selGoal', KB.platforms8.goals, x => `${x.id} · ${x.name}`);
   fill('selLayout', KB.layouts17.families, x => `${x.id} · ${x.name}`);
@@ -248,6 +353,14 @@ function init() {
 
   loadTrackDefaults();
   renderCorpusAndStyles();
+  loadExample();
+  field('exportSkillRequest').addEventListener('click', exportSkillRequest);
+  field('importSkillResult').addEventListener('change', importSkillResult);
+  for (const id of Object.values(routeFields)) field(id).addEventListener('change', () => {
+    invalidateLock();
+    if (id === 'selTrack' || id === 'selPlatform' || id === 'selGoal') activeAsset = null;
+  });
+  for (const id of ['chkMain', 'chkSub', 'chkCandidates', 'txtFact']) field(id).addEventListener('input', invalidateLock);
 }
 
 function getRoute() {
@@ -294,10 +407,10 @@ function onRouteChange() {
   document.getElementById('hookPreview').innerHTML =
     `<strong>本轮已自动匹配封面钩子与 V4 原则：</strong><br>• 钩子：${hooks.map(h => `${h.name}（${h.example}）`).join(' / ')}`;
 
-  const z = KB.safeZones.platforms[r.platform] || KB.safeZones.platforms['P-XHS'];
-  document.getElementById('safeZoneBox').innerHTML =
+  const z = KB.safeZones.platforms[r.platform];
+  document.getElementById('safeZoneBox').innerHTML = z ?
     `<strong>当前平台安全区（${r.platform} · ${z.aspect} · ${z.canvas}）：</strong><br>` +
-    `安全框：${JSON.stringify(z.safe_box)} ｜ 严禁侵入：${z.avoid_zones.map(a => a.name).join('；')}`;
+    `安全框：${JSON.stringify(z.safe_box)} ｜ 严禁侵入：${z.avoid_zones.map(a => a.name).join('；')}` : '该入口的阶段二安全区尚无入库坐标。';
 
   return hits.some(h => h.level === 'BLOCK');
 }
@@ -357,6 +470,7 @@ function runHardGateUI() {
   const combined = `${main} ${sub}`;
   const hg = KB.hardGate;
   const v = [];
+  if (!main) v.push('主标题为空');
   if (combined.includes(hg.need_marker)) v.push('含未补齐的 [NEED:] 占位符');
   hg.banned_ai_tells.forEach(w => { if (combined.includes(w)) v.push(`命中 AI 味空话禁词：「${w}」`); });
   hg.banned_direct_contact.forEach(w => { if (combined.includes(w)) v.push(`命中站外硬导流红线：「${w}」`); });
@@ -388,13 +502,19 @@ function runHardGateUI() {
     .replaceAll('{{layout}}', `${l.id} ${l.name}`).replaceAll('{{evidence_level}}', r.evidence)
     .replace('{{dynamic_6_questions}}', qLines);
   jp += `\n\n## 待盲审的候选主副标题\n${document.getElementById('chkCandidates').value || (`主标题：${main}\n副标题：${sub}`)}`;
-  document.getElementById('outJudgePrompt').textContent = jp;
+  document.getElementById('outJudgePrompt').textContent = v.length ? '请先修复文本硬门禁的问题。' : jp;
+  return v.length === 0;
 }
 
 function lockCopyToPhase2() {
   const m = document.getElementById('chkMain').value.trim();
   const s = document.getElementById('chkSub').value.trim();
-  if (!m) { alert('请先在左侧填入已通过盲审的主标题！'); return; }
+  if (onRouteChange() || !runHardGateUI()) return;
+  if (!field('confirmReview').checked) {
+    field('confirmReview').focus();
+    return;
+  }
+  lockedCopy = { main: m, sub: s, route: getRoute() };
   document.getElementById('p2Main').value = m;
   document.getElementById('p2Sub').value = s;
   switchTab('tab3', document.querySelectorAll('nav button')[2]);
@@ -402,15 +522,18 @@ function lockCopyToPhase2() {
 }
 
 function compilePhase2Prompt() {
-  const r = getRoute();
-  const main = document.getElementById('p2Main').value.trim() || '[请先从阶段一锁字传入主标题]';
-  const sub = document.getElementById('p2Sub').value.trim();
+  if (!lockedCopy) return;
+  const { route: r, main, sub } = lockedCopy;
   const lObj = KB.layouts17.families.find(x => x.id === r.layout);
   const modeSel = document.getElementById('selRenderMode').value;
   const track = modeSel === 'AUTO' ? lObj.default_track : modeSel;
   const stId = document.getElementById('selStyle').value;
   const sObj = KB.styles18.styles.find(x => x.id === stId) || { id: 'CUSTOM_REF', name: '用户上传自定义参考垫图', mood: '严格跟随用户垫图 Style DNA', color_role: '复用垫图主色/强调色角色' };
-  const z = KB.safeZones.platforms[r.platform] || KB.safeZones.platforms['P-XHS'];
+  const z = KB.safeZones.platforms[r.platform];
+  if (!z) {
+    field('outPhase2Prompt').textContent = '该入口缺少阶段二安全区坐标。';
+    return;
+  }
   const subj = document.getElementById('p2Subject').value.trim() || '[填写本轮真实主视觉主体]';
   const avoid = z.avoid_zones.map(a => a.name).join('；');
 
@@ -427,7 +550,7 @@ function compilePhase2Prompt() {
       `7. 质检兜底：若生成后发现任一汉字错字/乱码，请立即切换 Track V2 无字底图模式。`;
   } else {
     out =
-      `【Track V2 · GPT 垫图生成无字留白底图 + 程序精准压字（100% 零乱码）】\n` +
+      `【Track V2 · GPT 垫图生成无字留白底图 + 程序精准压字】\n` +
       `1. 画幅与平台：${r.platform}（${z.aspect}，${z.canvas}）。\n` +
       `2. 参考垫图与风格 DNA（${sObj.id} ${sObj.name}）：严格复刻垫图背景纹理、光影氛围、配色角色（${sObj.color_role}）与装饰语言。\n` +
       `3. 关键指令（NO TEXT）：画面中绝对不要生成任何汉字、字母、数字、Logo 或水印！\n` +

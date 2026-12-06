@@ -1,0 +1,13 @@
+{
+  "id": "GOLD-01",
+  "title": "GOLD-01 · 原创插画北美客单",
+  "summary": "原始金标、行业事实卡、改标差分、网页—Skill 往返和 V1/V2 编译结果同档。",
+  "category": "验收案例",
+  "tags": [],
+  "sourceRefs": [
+    "package",
+    "verification"
+  ],
+  "body": "## 原始金标\n\n主标题 **原创插画，竟然拿下北美客户**\n\n副标题 **秋冬婴儿浴巾印花｜Ins新客单**\n\n原始记录 ID `GOLD-01`，关联差分 `CDIFF-01`。本轮试跑采用 `illustration / P-XHS / G-L3 / L01 / L5`。用于复核真实库内样本在网页与脚本之间的传输，未新增客户订单或曝光结论。\n\n## 文件与试跑\n\n[在封面工作台载入原始金标](../workbench/?asset=GOLD-01)\n\n- [cover_golden.jsonl](../corpus/cover_golden.jsonl)\n- [cover_edit_pairs.jsonl](../corpus/cover_edit_pairs.jsonl)\n- [01_fact_sheet.md](../tracks/illustration/01_fact_sheet.md)\n- [02_accounts.json](../tracks/illustration/02_accounts.json)\n- [03_external_data.json](../tracks/illustration/03_external_data.json)\n- [插画信息卡.png](../tracks/illustration/assets/%E6%8F%92%E7%94%BB%E4%BF%A1%E6%81%AF%E5%8D%A1.png)\n- [README.md](../archives/GOLD-01/README.md)\n- [workbench-request.json](../archives/GOLD-01/workbench-request.json)\n- [skill-result.json](../archives/GOLD-01/skill-result.json)\n- [render-v1.json](../archives/GOLD-01/render-v1.json)\n- [render-v2.json](../archives/GOLD-01/render-v2.json)\n- [text-regression.json](../archives/GOLD-01/text-regression.json)",
+  "records": []
+}

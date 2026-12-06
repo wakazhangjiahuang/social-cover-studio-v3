@@ -1,0 +1,162 @@
+{
+  "status": "PASSED",
+  "mode": "BLIND_TEXT_ONLY_ZERO_LABEL_LEAKAGE",
+  "golden_pass_rate": "8/8 (100.0%)",
+  "negative_block_rate": "6/6 (100.0%)",
+  "details": [
+    {
+      "id": "GOLD-01",
+      "expected": "PASS",
+      "actual": "PASS",
+      "ok": true,
+      "visual_width": {
+        "main": 13,
+        "sub": 13.5
+      },
+      "violations": []
+    },
+    {
+      "id": "GOLD-02",
+      "expected": "PASS",
+      "actual": "PASS",
+      "ok": true,
+      "visual_width": {
+        "main": 3,
+        "sub": 13.5
+      },
+      "violations": []
+    },
+    {
+      "id": "GOLD-03",
+      "expected": "PASS",
+      "actual": "PASS",
+      "ok": true,
+      "visual_width": {
+        "main": 2.5,
+        "sub": 0
+      },
+      "violations": []
+    },
+    {
+      "id": "GOLD-04",
+      "expected": "PASS",
+      "actual": "PASS",
+      "ok": true,
+      "visual_width": {
+        "main": 15.5,
+        "sub": 8
+      },
+      "violations": []
+    },
+    {
+      "id": "GOLD-05",
+      "expected": "PASS",
+      "actual": "PASS",
+      "ok": true,
+      "visual_width": {
+        "main": 10,
+        "sub": 16.5
+      },
+      "violations": []
+    },
+    {
+      "id": "GOLD-06",
+      "expected": "PASS",
+      "actual": "PASS",
+      "ok": true,
+      "visual_width": {
+        "main": 6.5,
+        "sub": 8.5
+      },
+      "violations": []
+    },
+    {
+      "id": "GOLD-07",
+      "expected": "PASS",
+      "actual": "PASS",
+      "ok": true,
+      "visual_width": {
+        "main": 13,
+        "sub": 0
+      },
+      "violations": []
+    },
+    {
+      "id": "GOLD-08",
+      "expected": "PASS",
+      "actual": "PASS",
+      "ok": true,
+      "visual_width": {
+        "main": 7,
+        "sub": 0
+      },
+      "violations": []
+    },
+    {
+      "id": "FAIL-01",
+      "orig_id": "AI-DY-A01",
+      "expected": "BLOCK",
+      "actual": "BLOCK",
+      "ok": true,
+      "violations": [
+        "TEXTBOOK_OR_HOMEWORK_TRAP"
+      ]
+    },
+    {
+      "id": "FAIL-02",
+      "orig_id": "AI-WX-B01",
+      "expected": "BLOCK",
+      "actual": "BLOCK",
+      "ok": true,
+      "violations": [
+        "TEXTBOOK_OR_HOMEWORK_TRAP",
+        "COVER_MAIN_TOO_WIDE"
+      ]
+    },
+    {
+      "id": "FAIL-03",
+      "orig_id": "AI-XHS-C01",
+      "expected": "BLOCK",
+      "actual": "BLOCK",
+      "ok": true,
+      "violations": [
+        "TEXTBOOK_OR_HOMEWORK_TRAP"
+      ]
+    },
+    {
+      "id": "FAIL-04",
+      "orig_id": "IL-DY-B01",
+      "expected": "BLOCK",
+      "actual": "BLOCK",
+      "ok": true,
+      "violations": [
+        "FAKE_DEMO_AS_SELLING_POINT",
+        "FAKE_DEMO_AS_SELLING_POINT"
+      ]
+    },
+    {
+      "id": "FAIL-05",
+      "orig_id": "IL-WX-B02",
+      "expected": "BLOCK",
+      "actual": "BLOCK",
+      "ok": true,
+      "violations": [
+        "TEXTBOOK_OR_HOMEWORK_TRAP",
+        "COVER_MAIN_TOO_WIDE"
+      ]
+    },
+    {
+      "id": "FAIL-06",
+      "orig_id": "IL-XHS-A01",
+      "expected": "BLOCK",
+      "actual": "BLOCK",
+      "ok": true,
+      "violations": [
+        "FAKE_DEMO_AS_SELLING_POINT",
+        "FAKE_DEMO_AS_SELLING_POINT",
+        "TEXTBOOK_OR_HOMEWORK_TRAP",
+        "COVER_MAIN_TOO_WIDE"
+      ]
+    }
+  ]
+}

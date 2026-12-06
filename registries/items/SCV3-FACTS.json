@@ -1,0 +1,97 @@
+{
+  "id": "SCV3-FACTS",
+  "title": "库 3 · 六行业事实与热词",
+  "summary": "同一赛道内关联事实卡、账号边界、外部热词、客户原问与可用信息卡。",
+  "category": "阶段一",
+  "tags": [],
+  "sourceRefs": [
+    "package"
+  ],
+  "body": "使用事实卡确定本轮可承诺的证据与内容范围。账号文件描述发布边界，模板占位与历史热词保留其原状态。\n\n- **_template_new_track** · [事实卡](../tracks/_template_new_track/01_fact_sheet.md) · [账号边界](../tracks/_template_new_track/02_accounts.json) · [外部热词与原问](../tracks/_template_new_track/03_external_data.json)\n- **ai-products** · [事实卡](../tracks/ai-products/01_fact_sheet.md) · [账号边界](../tracks/ai-products/02_accounts.json) · [外部热词与原问](../tracks/ai-products/03_external_data.json)\n- **ai-video** · [事实卡](../tracks/ai-video/01_fact_sheet.md) · [账号边界](../tracks/ai-video/02_accounts.json) · [外部热词与原问](../tracks/ai-video/03_external_data.json) · [原始信息卡](../tracks/ai-video/assets/%E4%BF%A1%E6%81%AF%E5%8D%A1.png)\n- **construction** · [事实卡](../tracks/construction/01_fact_sheet.md) · [账号边界](../tracks/construction/02_accounts.json) · [外部热词与原问](../tracks/construction/03_external_data.json)\n- **hot-spring** · [事实卡](../tracks/hot-spring/01_fact_sheet.md) · [账号边界](../tracks/hot-spring/02_accounts.json) · [外部热词与原问](../tracks/hot-spring/03_external_data.json) · [原始信息卡](../tracks/hot-spring/assets/%E6%B8%A9%E6%B3%89%E4%BF%A1%E6%81%AF%E5%8D%A1.png)\n- **illustration** · [事实卡](../tracks/illustration/01_fact_sheet.md) · [账号边界](../tracks/illustration/02_accounts.json) · [外部热词与原问](../tracks/illustration/03_external_data.json) · [原始信息卡](../tracks/illustration/assets/%E6%8F%92%E7%94%BB%E4%BF%A1%E6%81%AF%E5%8D%A1.png)\n- **jiyu-ai-dev** · [事实卡](../tracks/jiyu-ai-dev/01_fact_sheet.md) · [账号边界](../tracks/jiyu-ai-dev/02_accounts.json) · [外部热词与原问](../tracks/jiyu-ai-dev/03_external_data.json)",
+  "records": [
+    {
+      "id": "SCV3-TRACK-TEMPLATE",
+      "title": "新行业 1 页业务真相表模板（例：传统建筑工程 `tracks/construction/`）",
+      "path": [
+        "维护",
+        "赛道包"
+      ],
+      "standard": "# 新行业 1 页业务真相表模板（例：传统建筑工程 `tracks/construction/`）\n\n- **主营业务与交付结果：**[填写，如：工业厂房防水加固 / 钢结构施工 / 旧厂房改造]\n- **典型买方与决策角色：**[填写，如：厂房老板 / 工程部负责人 / 园区运营方]\n- **真实报价/工期/资质边界：**[填写可公开的真实范围，严禁虚构]\n- **不可复制的一手实证：**[填写你手里已有的现场施工视频、验收单、前后对比照]",
+      "basis": "tracks/_template_new_track/01_fact_sheet.md",
+      "pitfall": "",
+      "redline": false
+    },
+    {
+      "id": "ai-products",
+      "title": "AI 产品与知识分享 · 1 页业务真相表",
+      "path": [
+        "行业事实",
+        "赛道包"
+      ],
+      "standard": "# AI 产品与知识分享 · 1 页业务真相表\n\n- **核心产品示例：**AI 电商设计 APP（上传产品图与商品资料 -> 自动匹配平台模板 -> 直出主图/卖点图/场景图/细节图套图）。\n- **典型受众：**不懂设计、想省外包成本的个人电商卖家与中小电商店主。\n- **核心表达逻辑：**短平快展示“输入 -> AI 直出 -> 品牌感套图对比”，Calling 引导申请测试体验或评论报品类。",
+      "basis": "tracks/ai-products/01_fact_sheet.md",
+      "pitfall": "",
+      "redline": false
+    },
+    {
+      "id": "ai-video",
+      "title": "AI 视频赛道 · 1 页业务真相表（提取自 A01 锁定原稿与心理拆解）",
+      "path": [
+        "行业事实",
+        "赛道包"
+      ],
+      "standard": "# AI 视频赛道 · 1 页业务真相表（提取自 A01 锁定原稿与心理拆解）\n\n## 1. 核心业务线与买方痛点\n- **核心业务：**直播回放/长视频 AI 裂变剪辑、个人口播 AI 辅助剪辑、企业培训资料转可视化视频。\n- **真实痛点：**① 直播完回放直接存硬盘浪费了大量卖点/答疑素材；② 个人创作者拍完口播缺人剪辑，直接用 Claude/Codex 写代码剪辑门槛高、Pro 额度烧得快且像抽盲盒；③ 培训视频把 Word 念成 PPT 没人看。\n\n## 2. 已验证高转化表达方法（提取自用户亲笔 tips）\n- **悬念与确定性：**允许使用“宝 / 大招 / 金矿 / 打假”等强钩子词引发目标用户“说的是我”的代入感，3–8 秒立刻给“对你有用”的确定性方向。\n- **平民化爽点 + 痒点升维：**正文把大厂级流程拆成个人可执行的清晰步骤（如 7 步直播裂变、模块化 Skill/WorkBuddy 一步出片），结尾 Calling 跳出正文抛下一层更大用法或给内测码，**严禁给观众布置“先做小样记录 6 项耗时”类家庭作业**。",
+      "basis": "tracks/ai-video/01_fact_sheet.md",
+      "pitfall": "",
+      "redline": false
+    },
+    {
+      "id": "construction",
+      "title": "传统建筑工程｜1 页事实真相表（V4.2 待补齐模板）",
+      "path": [
+        "行业事实",
+        "赛道包"
+      ],
+      "standard": "# 传统建筑工程｜1 页事实真相表（V4.2 待补齐模板）\n\n- **主营工程范围：** [NEED: 填写主营工程类型，如厂房防水/结构加固/旧改装修/市政土建]\n- **施工资质与背书：** [NEED: 填写营业执照/建筑施工资质等级/安全生产许可证]\n- **真实工地案例与数据：** [NEED: 至少填 3–5 个真实完工项目：面积、工期、旧病害痛点、验收标准]\n- **报价与边界红线：** 不在视频中报死一口价（须写明“按现场勘测/面积/做法报价”），不承诺超出质保合同的年限。\n- **典型转化承接：** 私信/留资预约免费现场勘测、领《避坑验收清单》、发工地实拍对比。",
+      "basis": "tracks/construction/01_fact_sheet.md",
+      "pitfall": "",
+      "redline": false
+    },
+    {
+      "id": "hot-spring",
+      "title": "长寿桥星空温泉 · 1 页业务真相表（已剥离 B2B 计调噪音）",
+      "path": [
+        "行业事实",
+        "赛道包"
+      ],
+      "standard": "# 长寿桥星空温泉 · 1 页业务真相表（已剥离 B2B 计调噪音）\n\n## 1. 核心产品与场景定位（已核实一手资料）\n- **核心场景：**广东英德/清远周边冬日星空碱温泉、私密情侣汤池、山野夜景与周末微度假。\n- **核心受众（C 端主线）：**情侣、年轻人、周末短途出游人群、本地及周边游客。\n- **创作 DNA（提取自人工定稿 `温泉种草型口播prompt B.txt`）：**\n  1. 生活化与朋友式推荐（像朋友挖到宝随口安利，禁止商家自我介绍）；\n  2. 15–20 秒短句口语，强画面代入（周末/降温/夜景/汤池/二人世界）；\n  3. 轻营销先种草向往，不急着推销价格和设施；结尾用自然社交反问促评论/转发；\n  4. 严禁所有稿件机械重复“周末又到了/逃离喧嚣/二人世界”等固定句式。\n\n## 2. 候选选题方向池（9 大已验证方向）\n周末去哪玩 / 冬日降温泡汤 / 情绪放松 / 英德本地挖宝 / 情侣约会纪念日 / 汤池灯光夜景氛围 / 半日轻度假 / 真实双人预算消费价值（须有当期真实价目依据）。\n\n## 3. 证据与合规边界\n- **严禁混用：**C 端种草（G-L1 + F5）严禁出现旅行社计调、审批权限、财务开票等 B2B 术语；若拍企业团建则显式切至 `G-L4 + F3`。\n- **待补实证（未补前禁承诺具体数字）：**当季真实门票/私汤价格、开放时段、预约核销规则与实景拍摄日期。",
+      "basis": "tracks/hot-spring/01_fact_sheet.md",
+      "pitfall": "",
+      "redline": false
+    },
+    {
+      "id": "illustration",
+      "title": "商业插画赛道 · 1 页业务真相表（已解决旧版“禁讲笔刷”规则冲突）",
+      "path": [
+        "行业事实",
+        "赛道包"
+      ],
+      "standard": "# 商业插画赛道 · 1 页业务真相表（已解决旧版“禁讲笔刷”规则冲突）\n\n## 1. 核心交付与业务主线\n- **核心交付：**原创商业插画、系列图案开发（主辅视觉 + 统一画风/配色秩序 + SKU 载体适配）、按需定制 Procreate 水彩/绘本笔刷。\n- **核心价值：**交付的是“能直接落地到婴童纺织品/拍水垫/浴巾/童装等产品的原创系列开发能力”，不是单张漂亮图或按时薪画画。\n- **已验证真实案例与趋势：**北美母婴品牌秋冬婴儿浴巾印花（Ins 获客，沟通 3 天，300 美元 + 5 美元小费，复古维多利亚/彼特兔水彩风）；婴童海洋系列拍水垫（老客春夏上新）；Future Snoops SS27 童装趋势（Lull 海岸静谧 vs Happenstance 意外童趣）。\n\n## 2. 笔刷与工艺表达边界（纠偏旧版一刀切红线）\n- 走 **F1 喜讯实录型**（如 300 刀商单/拍水垫）时，**允许**以 DIY 笔刷和绘制过程切入，但正文必须落回“为什么客户愿意为原创与产品适配买单”。\n- 走 **F3 对比选型型**（如 SS27 趋势）时，聚焦产品定位、年龄段与风格取舍，不喧宾夺主讲软件技法。\n\n## 3. 证据阶梯红线\n- L1 趋势仅证方向；L2 数字样机必须明示为示意；L3 打样结论须核实物；L4/L5 商单案例严禁无授权披露客户隐私或虚构销量。",
+      "basis": "tracks/illustration/01_fact_sheet.md",
+      "pitfall": "",
+      "redline": false
+    },
+    {
+      "id": "jiyu-ai-dev",
+      "title": "技域 AI 产品开发 · 1 页业务真相表（提取自官方总控与团队资料）",
+      "path": [
+        "行业事实",
+        "赛道包"
+      ],
+      "standard": "# 技域 AI 产品开发 · 1 页业务真相表（提取自官方总控与团队资料）\n\n## 1. 三大产品族（严禁与 AI 视频业务线或 04/05 制作模式混用）\n- **A｜企业 AI 智能系统：**企业知识库、开发报建、计量计价、数字员工、团队 Bot。\n- **B｜自媒体内容营销与获客 AI 系统：**小红书运营与薯条封面设计系统、视频剪辑与制作、AI 情报、AI 获客。\n- **C｜轻量 AI 应用开发：**客户服务 Web/App、微信小程序、内部协作工作台/OA。\n\n## 2. 买方角色与核心痛点（已核实）\n- **主要买方：**中小企业老板/总经理、业务负责人、中小品牌商家运营负责人、个人创业者（每篇仅锁 1 个角色，禁并列）。\n- **高频卡点：**参考对标封面用 AI 出图却不转化；想用 AI 提效但不知从哪个流程试点；担心投入成本高、员工用不起来。\n\n## 3. 证据与模拟案例边界（硬红线）\n- 官网 V6.1 展示的是方案架构，**不可推断所有产品均已上线或完成商业交付**，须按真实阶段（方案/原型/内测/试点/上线）如实表述。\n- 使用模拟案例或示例数字时，必须在首处台词与画面明确标识为模拟/示例，并说明计算条件。",
+      "basis": "tracks/jiyu-ai-dev/01_fact_sheet.md",
+      "pitfall": "",
+      "redline": false
+    }
+  ]
+}
