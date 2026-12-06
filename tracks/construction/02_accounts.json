@@ -1,0 +1,44 @@
+{
+  "track": "construction",
+  "status": "NEED_USER_FILL",
+  "accounts": [
+    {
+      "platform": "P-XHS",
+      "account_name": "[填写小红书工程号名]",
+      "persona": "[如：20年一线工地老工程师]",
+      "enabled_cta": [
+        "评论领验收清单",
+        "私信预约勘测"
+      ],
+      "taboos": [
+        "禁发微信号/手机号",
+        "禁无依据绝对化质保承诺"
+      ]
+    },
+    {
+      "platform": "P-DY",
+      "account_name": "[填写抖音工程号名]",
+      "persona": "[如：工地现场拆坑实战派]",
+      "enabled_cta": [
+        "留资组件/蓝V主页",
+        "评论区发城市+面积"
+      ],
+      "taboos": [
+        "必选六类标签",
+        "严禁站外硬导流"
+      ]
+    },
+    {
+      "platform": "P-WX",
+      "account_name": "[填写视频号工程号名]",
+      "persona": "[如：靠谱工程顾问]",
+      "enabled_cta": [
+        "微信私信/企业微信名片",
+        "转发给项目负责人"
+      ],
+      "taboos": [
+        "禁带外站水印"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "version": "3.0.0",
+  "mode": "BLIND_TEXT_ONLY_ZERO_LABEL_LEAKAGE",
+  "positives": [
+    {
+      "id": "GOLD-01",
+      "track": "illustration",
+      "track_label": "插画",
+      "platform": "P-XHS",
+      "goal": "G-L3",
+      "cover_main": "原创插画，竟然拿下北美客户",
+      "cover_sub": "秋冬婴儿浴巾印花｜Ins新客单"
+    },
+    {
+      "id": "GOLD-02",
+      "track": "illustration",
+      "track_label": "插画",
+      "platform": "P-DY",
+      "goal": "G-L3",
+      "cover_main": "拍水垫",
+      "cover_sub": "春夏上新|海洋系列拍水垫设计"
+    },
+    {
+      "id": "GOLD-03",
+      "track": "illustration",
+      "track_label": "插画",
+      "platform": "P-WX",
+      "goal": "G-L2",
+      "cover_main": "趋势A",
+      "cover_sub": ""
+    },
+    {
+      "id": "GOLD-04",
+      "track": "ai-video",
+      "track_label": "AI视频",
+      "platform": "P-DY",
+      "goal": "G-L2",
+      "cover_main": "Claude/Codex 真能让小白变大神？",
+      "cover_sub": "AI 工程师 - 打假"
+    },
+    {
+      "id": "GOLD-05",
+      "track": "ai-video",
+      "track_label": "AI视频",
+      "platform": "P-DY",
+      "goal": "G-L2",
+      "cover_main": "直播录制视频→AI剪辑",
+      "cover_sub": "AI视频剪辑赋能|你不知道的“宝”；"
+    },
+    {
+      "id": "GOLD-06",
+      "track": "hot-spring",
+      "track_label": "温泉",
+      "platform": "P-XHS",
+      "goal": "G-L1",
+      "cover_main": "周末情侣|种草",
+      "cover_sub": "英德汤泉|冬日攻略"
+    },
+    {
+      "id": "GOLD-07",
+      "track": "jiyu-ai-dev",
+      "track_label": "技域",
+      "platform": "P-XHS",
+      "goal": "G-L2",
+      "cover_main": "自媒体封面设计系统（HTML）",
+      "cover_sub": ""
+    },
+    {
+      "id": "GOLD-08",
+      "track": "ai-products",
+      "track_label": "AI产品|知识分享",
+      "platform": "P-DY",
+      "goal": "G-L4",
+      "cover_main": "AI电商设计 APP",
+      "cover_sub": ""
+    }
+  ],
+  "negatives": [
+    {
+      "id": "FAIL-01",
+      "orig_script_id": "AI-DY-A01",
+      "platform": "P-DY",
+      "goal": "G-L2",
+      "user_score": 30,
+      "prior_model_score": 82,
+      "cover_main": "AI剪辑能接手的，不止自动字幕",
+      "cover_sub": "一条口播原片，拆开看4道重复工序"
+    },
+    {
+      "id": "FAIL-02",
+      "orig_script_id": "AI-WX-B01",
+      "platform": "P-WX",
+      "goal": "G-L2",
+      "user_score": 30,
+      "prior_model_score": 83,
+      "cover_main": "企业培训资料做成视频，先别急着做数字人",
+      "cover_sub": "先把岗位任务、操作步骤和验收点讲清楚"
+    },
+    {
+      "id": "FAIL-03",
+      "orig_script_id": "AI-XHS-C01",
+      "platform": "P-XHS",
+      "goal": "G-L2",
+      "user_score": 30,
+      "prior_model_score": 82,
+      "cover_main": "数字人口播怎么做才不容易翻车？",
+      "cover_sub": "身份、声音、内容、真实素材4步检查"
+    },
+    {
+      "id": "FAIL-04",
+      "orig_script_id": "IL-DY-B01",
+      "platform": "P-DY",
+      "goal": "G-L2",
+      "user_score": 30,
+      "prior_model_score": 78,
+      "cover_main": "插画印到浴巾上，细节为什么容易消失？",
+      "cover_sub": "用一张虚构小熊试稿，拆3个适配检查"
+    },
+    {
+      "id": "FAIL-05",
+      "orig_script_id": "IL-WX-B02",
+      "platform": "P-WX",
+      "goal": "G-L2",
+      "user_score": 30,
+      "prior_model_score": 80,
+      "cover_main": "一个原创角色，怎样变成一套婴童家纺图案？",
+      "cover_sub": "先定识别点，再做主辅花与产品适配"
+    },
+    {
+      "id": "FAIL-06",
+      "orig_script_id": "IL-XHS-A01",
+      "platform": "P-XHS",
+      "goal": "G-L2",
+      "user_score": 30,
+      "prior_model_score": 79,
+      "cover_main": "作品集只放单张插画，客户怎么判断你能做系列？",
+      "cover_sub": "用一只虚构小兔，拆解5页商业提案结构"
+    }
+  ]
+}

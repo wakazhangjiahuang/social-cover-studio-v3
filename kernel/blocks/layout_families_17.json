@@ -1,0 +1,280 @@
+{
+  "version": "3.0.0",
+  "families": [
+    {
+      "id": "L01",
+      "name": "实拍主体＋文字",
+      "purpose": "用真实人物、场景、食物、宠物或产品照片建立快速识别与可信感",
+      "anchor": "真实主体或场景",
+      "default_track": "V1_GPT_DIRECT_REF",
+      "risks": [
+        "假亲测",
+        "AI 塑料质感",
+        "标题遮挡主体"
+      ],
+      "q_ids": [
+        "CF1",
+        "CF2"
+      ]
+    },
+    {
+      "id": "L02",
+      "name": "文字主视觉海报",
+      "purpose": "让一句观点、问题、结论或系列主张成为视觉中心",
+      "anchor": "一句主标题",
+      "default_track": "V2_BLANK_BG_OVERLAY",
+      "risks": [
+        "长文缩小字号",
+        "装饰压过观点",
+        "标题脱离正文"
+      ],
+      "q_ids": [
+        "CF3",
+        "CF4"
+      ]
+    },
+    {
+      "id": "L03",
+      "name": "杂志编辑式排版",
+      "purpose": "以编辑设计感组织标题、图片、注释和信息层次",
+      "anchor": "标题与主图的编辑关系",
+      "default_track": "V2_BLANK_BG_OVERLAY",
+      "risks": [
+        "模仿具体杂志品牌",
+        "无依据堆叠编辑标签"
+      ],
+      "q_ids": [
+        "CF3",
+        "CF4"
+      ]
+    },
+    {
+      "id": "L04",
+      "name": "备忘录/记录/文档卡",
+      "purpose": "呈现步骤、计划、行程、记录或可执行清单",
+      "anchor": "标题＋结构化条目",
+      "default_track": "V2_BLANK_BG_OVERLAY",
+      "risks": [
+        "假系统截图",
+        "伪造聊天记录",
+        "条目过密"
+      ],
+      "q_ids": [
+        "CF3",
+        "CF4"
+      ]
+    },
+    {
+      "id": "L05",
+      "name": "清单/榜单/目录",
+      "purpose": "让用户快速看见筛选结果、工具集合或推荐条目",
+      "anchor": "数量锚点＋条目标题",
+      "default_track": "V2_BLANK_BG_OVERLAY",
+      "risks": [
+        "虚构排名",
+        "条目过多",
+        "小字不可读"
+      ],
+      "q_ids": [
+        "CF3",
+        "CF4"
+      ]
+    },
+    {
+      "id": "L06",
+      "name": "拼图/网格/多画面矩阵",
+      "purpose": "并列展示多个作品、场景、产品或比较样本",
+      "anchor": "最重要的一格或中心标题",
+      "default_track": "V1_GPT_DIRECT_REF",
+      "risks": [
+        "拼图过密",
+        "图片失焦/模糊",
+        "商家商品封面 9 张及以上拼接的专项质量风险"
+      ],
+      "q_ids": [
+        "CF5",
+        "CF6"
+      ]
+    },
+    {
+      "id": "L07",
+      "name": "前后对照/比较卡",
+      "purpose": "用可验证的变化或差异建立点击理由",
+      "anchor": "最关键的差异",
+      "default_track": "V1_GPT_DIRECT_REF",
+      "risks": [
+        "伪造前后",
+        "条件不一致",
+        "夸大效果"
+      ],
+      "q_ids": [
+        "CF1",
+        "CF2"
+      ]
+    },
+    {
+      "id": "L08",
+      "name": "产品主视觉/商品展示",
+      "purpose": "突出产品、包装、服务或核心功能的实际价值",
+      "anchor": "产品本体或关键功能",
+      "default_track": "V1_GPT_DIRECT_REF",
+      "risks": [
+        "颜色/比例失真",
+        "虚构功效",
+        "假造商品场景"
+      ],
+      "q_ids": [
+        "CF1",
+        "CF2"
+      ]
+    },
+    {
+      "id": "L09",
+      "name": "软件界面/屏幕证据",
+      "purpose": "证明软件、AI 工具、Web App 或业务流程确实存在并可见",
+      "anchor": "最能证明主题的真实界面区域",
+      "default_track": "V2_BLANK_BG_OVERLAY",
+      "risks": [
+        "假 UI",
+        "编造运行状态",
+        "信息太小",
+        "泄露敏感数据"
+      ],
+      "q_ids": [
+        "CF5",
+        "CF6"
+      ]
+    },
+    {
+      "id": "L10",
+      "name": "信息图/图表/原理图",
+      "purpose": "把复杂知识、系统关系或数据结构转成一眼可理解的图形",
+      "anchor": "核心关系或关键数据",
+      "default_track": "V1_GPT_DIRECT_REF",
+      "risks": [
+        "图表语义错误",
+        "虚构数据",
+        "信息图过载"
+      ],
+      "q_ids": [
+        "CF5",
+        "CF6"
+      ]
+    },
+    {
+      "id": "L11",
+      "name": "案例/成果展示板",
+      "purpose": "证明项目、服务、创作或实施产生了什么结果",
+      "anchor": "真实交付结果",
+      "default_track": "V2_BLANK_BG_OVERLAY",
+      "risks": [
+        "虚构客户",
+        "夸大效果",
+        "无口径数据"
+      ],
+      "q_ids": [
+        "CF5",
+        "CF6"
+      ]
+    },
+    {
+      "id": "L12",
+      "name": "评价/社会证明",
+      "purpose": "用真实评价、授权案例或可信背书降低决策风险",
+      "anchor": "真实来源与评价内容",
+      "default_track": "V2_BLANK_BG_OVERLAY",
+      "risks": [
+        "假评论",
+        "冒用身份",
+        "伪造平台截图"
+      ],
+      "q_ids": [
+        "CF5",
+        "CF6"
+      ]
+    },
+    {
+      "id": "L13",
+      "name": "步骤/路线/时间轴",
+      "purpose": "让用户快速理解一个过程、路线或实施阶段",
+      "anchor": "起点、关键步骤或终点结果",
+      "default_track": "V1_GPT_DIRECT_REF",
+      "risks": [
+        "流程错误",
+        "节点过多",
+        "时间承诺无依据"
+      ],
+      "q_ids": [
+        "CF5",
+        "CF6"
+      ]
+    },
+    {
+      "id": "L14",
+      "name": "手绘插画/角色/IP 叙事",
+      "purpose": "通过原创绘画、角色和情境表达知识、情绪或品牌故事",
+      "anchor": "原创角色或主题插画",
+      "default_track": "V1_GPT_DIRECT_REF",
+      "risks": [
+        "角色同质化",
+        "风格漂移",
+        "过度渲染",
+        "未经授权复制"
+      ],
+      "q_ids": [
+        "CF1",
+        "CF2"
+      ]
+    },
+    {
+      "id": "L15",
+      "name": "作品集/图案/布样展示",
+      "purpose": "展示设计能力、系列完整度、图案细节和产品适配性",
+      "anchor": "最能代表系列的作品或应用样本",
+      "default_track": "V2_BLANK_BG_OVERLAY",
+      "risks": [
+        "图案失真",
+        "mockup 冒充实物",
+        "系列风格不一致"
+      ],
+      "q_ids": [
+        "CF5",
+        "CF6"
+      ]
+    },
+    {
+      "id": "L16",
+      "name": "活动/上新/促销/营销海报",
+      "purpose": "传达新品、活动、优惠、招募或商业机会",
+      "anchor": "产品/活动主题与真实利益点",
+      "default_track": "V1_GPT_DIRECT_REF",
+      "risks": [
+        "虚假稀缺",
+        "价格不实",
+        "条件隐藏",
+        "诱导点击"
+      ],
+      "q_ids": [
+        "CF5",
+        "CF6"
+      ]
+    },
+    {
+      "id": "L17",
+      "name": "视频关键帧/分镜式封面",
+      "purpose": "用真实视频瞬间或关键帧概括视频最有价值的内容",
+      "anchor": "最能证明视频承诺的真实帧",
+      "default_track": "V1_GPT_DIRECT_REF",
+      "risks": [
+        "错帧",
+        "假实操",
+        "缩略图不可读",
+        "视频主题与封面不符"
+      ],
+      "q_ids": [
+        "CF5",
+        "CF6"
+      ]
+    }
+  ]
+}

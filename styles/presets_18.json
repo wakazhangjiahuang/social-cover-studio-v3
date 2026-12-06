@@ -1,0 +1,222 @@
+{
+  "version": "3.0.0",
+  "source": "提炼自 wakazhangjiahuang/social-cover-private-kb/styles/（已绑定 V1/V2 双轨推荐）",
+  "styles": [
+    {
+      "id": "ST-01",
+      "slug": "background-big-text",
+      "name": "背景大图＋醒目大字",
+      "best_layouts": [
+        "L01",
+        "L02"
+      ],
+      "default_track": "V1_GPT_DIRECT_REF",
+      "mood": "强视觉冲击、焦点单一",
+      "color_role": "深色/虚化底图 + 高对比亮白/亮黄主字"
+    },
+    {
+      "id": "ST-02",
+      "slug": "cozy-home",
+      "name": "温馨居家自然光",
+      "best_layouts": [
+        "L01",
+        "L08"
+      ],
+      "default_track": "V1_GPT_DIRECT_REF",
+      "mood": "亲切治愈、高信任度",
+      "color_role": "暖米白/木质底 + 深咖稳重标题"
+    },
+    {
+      "id": "ST-03",
+      "slug": "dark-glow",
+      "name": "深色科技微光",
+      "best_layouts": [
+        "L08",
+        "L09"
+      ],
+      "default_track": "V2_BLANK_BG_OVERLAY",
+      "mood": "专业硬核、AI/工具感强",
+      "color_role": "深墨蓝/纯黑底 + 霓虹青/亮白数据高亮"
+    },
+    {
+      "id": "ST-04",
+      "slug": "dashed-decoration",
+      "name": "虚线框结构标注",
+      "best_layouts": [
+        "L04",
+        "L05"
+      ],
+      "default_track": "V2_BLANK_BG_OVERLAY",
+      "mood": "条理清晰、干货收藏感",
+      "color_role": "浅灰白底 + 虚线框分区 + 重点色标签"
+    },
+    {
+      "id": "ST-05",
+      "slug": "hand-drawn-border",
+      "name": "手绘边框插画风",
+      "best_layouts": [
+        "L14",
+        "L01"
+      ],
+      "default_track": "V1_GPT_DIRECT_REF",
+      "mood": "原创手作感、艺术辨识度",
+      "color_role": "纸纹浅底 + 手绘线条框 + 温暖主色"
+    },
+    {
+      "id": "ST-06",
+      "slug": "home-motivation",
+      "name": "生活记录激励感",
+      "best_layouts": [
+        "L01",
+        "L02"
+      ],
+      "default_track": "V1_GPT_DIRECT_REF",
+      "mood": "真实真诚、朋友聊天感",
+      "color_role": "实拍自然色调 + 简洁白字微阴影"
+    },
+    {
+      "id": "ST-07",
+      "slug": "multi-layer-layout",
+      "name": "多层杂志拼贴版式",
+      "best_layouts": [
+        "L03",
+        "L06"
+      ],
+      "default_track": "V2_BLANK_BG_OVERLAY",
+      "mood": "高级编辑感、信息层次丰富",
+      "color_role": "纯净留白底 + 局部色块叠层"
+    },
+    {
+      "id": "ST-08",
+      "slug": "neon-contrast",
+      "name": "高反差撞色吸睛",
+      "best_layouts": [
+        "L02",
+        "L07"
+      ],
+      "default_track": "V2_BLANK_BG_OVERLAY",
+      "mood": "强反差打假、抖音首秒停顿",
+      "color_role": "深黑底 + 荧光黄/警示红核心词"
+    },
+    {
+      "id": "ST-09",
+      "slug": "outdoor-handwriting",
+      "name": "户外实景＋手写体",
+      "best_layouts": [
+        "L01",
+        "L14"
+      ],
+      "default_track": "V1_GPT_DIRECT_REF",
+      "mood": "松弛度假、文旅温泉首选",
+      "color_role": "自然绿/汤泉雾气实拍 + 极简手写白字"
+    },
+    {
+      "id": "ST-10",
+      "slug": "pink-yellow-playful",
+      "name": "粉黄轻快种草风",
+      "best_layouts": [
+        "L01",
+        "L05"
+      ],
+      "default_track": "V1_GPT_DIRECT_REF",
+      "mood": "轻快活泼、母婴/好物亲和",
+      "color_role": "奶油粉/浅鹅黄底 + 深棕高可读字体"
+    },
+    {
+      "id": "ST-11",
+      "slug": "professional-clean",
+      "name": "极简专业顾问风",
+      "best_layouts": [
+        "L03",
+        "L09"
+      ],
+      "default_track": "V2_BLANK_BG_OVERLAY",
+      "mood": "克制权威、B2B/视频号首选",
+      "color_role": "纯白/冷灰底 + 藏青主标题 + 细线分割"
+    },
+    {
+      "id": "ST-12",
+      "slug": "professional-woman",
+      "name": "主理人实拍专业感",
+      "best_layouts": [
+        "L01",
+        "L03"
+      ],
+      "default_track": "V1_GPT_DIRECT_REF",
+      "mood": "真人IP背书、高客单信任",
+      "color_role": "低饱和职场环境 + 留白侧栏排版"
+    },
+    {
+      "id": "ST-13",
+      "slug": "split-screen-tags",
+      "name": "分屏对比＋标签卡",
+      "best_layouts": [
+        "L07",
+        "L06"
+      ],
+      "default_track": "V2_BLANK_BG_OVERLAY",
+      "mood": "直观前后对照、零废话证明",
+      "color_role": "左右双色分屏 + 顶/底清晰对比标签"
+    },
+    {
+      "id": "ST-14",
+      "slug": "sticker-energy",
+      "name": "贴纸波普活力风",
+      "best_layouts": [
+        "L01",
+        "L06"
+      ],
+      "default_track": "V1_GPT_DIRECT_REF",
+      "mood": "年轻网感、小红书高点击",
+      "color_role": "主体白边抠图 + 醒目贴纸角标"
+    },
+    {
+      "id": "ST-15",
+      "slug": "study-room-intellectual",
+      "name": "书房深度思辨风",
+      "best_layouts": [
+        "L02",
+        "L03"
+      ],
+      "default_track": "V2_BLANK_BG_OVERLAY",
+      "mood": "沉静深度、观点/趋势解读",
+      "color_role": "深木/暖灰底 + 衬线主标题"
+    },
+    {
+      "id": "ST-16",
+      "slug": "thinking-question",
+      "name": "悬念问句聚焦卡",
+      "best_layouts": [
+        "L02",
+        "L04"
+      ],
+      "default_track": "V2_BLANK_BG_OVERLAY",
+      "mood": "直击痛点发问、引发好奇",
+      "color_role": "干净浅底 + 问句关键词高亮底纹"
+    },
+    {
+      "id": "ST-17",
+      "slug": "workplace-big-text",
+      "name": "职场/工程大字报",
+      "best_layouts": [
+        "L02",
+        "L05"
+      ],
+      "default_track": "V2_BLANK_BG_OVERLAY",
+      "mood": "硬核直白、工程/效率避坑",
+      "color_role": "高对比粗黑体 + 警示黄/橙核心数字"
+    },
+    {
+      "id": "ST-18",
+      "slug": "yellow-pink-banner",
+      "name": "双色条幅清单卡",
+      "best_layouts": [
+        "L05",
+        "L04"
+      ],
+      "default_track": "V2_BLANK_BG_OVERLAY",
+      "mood": "信息密度高、收藏导向",
+      "color_role": "浅底 + 顶部亮黄条幅主标 + 清晰副标"
+    }
+  ]
+}
