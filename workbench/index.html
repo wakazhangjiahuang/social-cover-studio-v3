@@ -1,605 +1,105 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Social Cover Studio V3.0 · 两阶段封面决策与同风格出图工作台</title>
-<style>
-  :root {
-    --bg: #F8FAFC; --card: #FFFFFF; --ink: #0F172A; --ink2: #334155; --mute: #64748B;
-    --border: #CBD5E1; --accent: #1E3A8A; --accent2: #2563EB; --teal: #0F766E; --ok: #059669; --warn: #D97706; --danger: #DC2626;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
-  header { background: var(--ink); color: #fff; padding: 18px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-  header h1 { margin: 0; font-size: 19px; font-weight: 700; }
-  header .sub { font-size: 13px; color: #CBD5E1; }
-  nav { background: #fff; border-bottom: 1px solid var(--border); padding: 0 28px; display: flex; gap: 6px; overflow-x: auto; }
-  nav button { border: none; background: none; padding: 14px 18px; font-size: 14.5px; font-weight: 600; color: var(--mute); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; }
-  nav button.active { color: var(--accent); border-bottom-color: var(--accent2); }
-  main { max-width: 1340px; margin: 24px auto; padding: 0 24px 60px; }
-  .panel { display: none; }
-  .panel.active { display: block; }
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  @media (max-width: 900px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
-  .box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 18px; }
-  h2 { margin: 0 0 14px; font-size: 17px; color: var(--ink); }
-  label { display: block; font-size: 13px; font-weight: 600; color: var(--ink2); margin: 10px 0 4px; }
-  select, input, textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; font-family: inherit; }
-  textarea { min-height: 110px; resize: vertical; }
-  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .btn { background: var(--accent2); color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 12px; margin-right: 8px; }
-  .btn:hover { background: var(--accent); }
-  .btn-ok { background: var(--ok); }
-  .btn-teal { background: var(--teal); }
-  .btn-sec { background: #475569; }
-  .alert { padding: 11px 14px; border-radius: 6px; font-size: 13.5px; margin-top: 10px; }
-  .alert-danger { background: #FEF2F2; border: 1px solid var(--danger); color: #991B1B; }
-  .alert-warn { background: #FFFBEB; border: 1px solid var(--warn); color: #92400E; }
-  .alert-ok { background: #F0FDF4; border: 1px solid var(--ok); color: #065F46; }
-  .alert-info { background: #EFF6FF; border: 1px solid #93C5FD; color: #1E3A8A; }
-  pre { background: #0F172A; color: #F8FAFC; padding: 14px; border-radius: 8px; overflow-x: auto; white-space: pre-wrap; font-size: 13px; line-height: 1.55; max-height: 540px; }
-  .pill { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 99px; font-weight: 600; margin: 2px 4px 2px 0; }
-  .pill-b { background: #EFF6FF; color: #1E3A8A; }
-  .pill-g { background: #F0FDF4; color: #065F46; }
-  .pill-r { background: #FEF2F2; color: #991B1B; }
-  .pill-t { background: #F0FDFA; color: #0F766E; }
-  .site-links { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
-  .site-links a { color: #E0E7FF; text-underline-offset: 3px; }
-  .handoff-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .handoff-tools input { width: min(100%, 20rem); }
-  .confirmation { display: flex; gap: 7px; align-items: center; }
-  .confirmation input { width: auto; }
-  pre { overflow-wrap: anywhere; }
-  @media (max-width: 570px) {
-    main { padding-inline: 12px; }
-    .row2, .row3 { grid-template-columns: 1fr; }
-    nav { padding-inline: 8px; }
-  }
-  .style-card { border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px; background: #F8FAFC; font-size: 13px; }
-</style>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+  <meta name="cover-workbench-revision" content="3.0-studio-20261206">
+  <title>自媒体封面工作台 · Social Cover Studio V3</title><link rel="stylesheet" href="./studio.css?v=3.0-studio-20261206">
 </head>
 <body>
-<header>
-  <div>
-    <h1>Social Cover Studio V3.0 · 两阶段封面决策与同风格出图工作台</h1>
-    <div class="sub">阶段一（四权分立锁主副标） → LOCKED_COPY → 阶段二（GPT 垫图 DNA + V1/V2 双轨出图 + 安全区 &amp; OCR 核字）</div>
-  </div>
-  <div class="site-links">
-    <a href="../">知识库首页</a><a href="./library.html">知识检索</a><a href="./library.html#id=GOLD-01">金标案例</a>
-    <a href="https://github.com/wakazhangjiahuang/social-cover-studio-v3">GitHub 维护入口</a>
-    <div id="metaStats" class="sub"></div>
-  </div>
+<header class="site-head">
+  <div class="brand"><span class="logomark" aria-hidden="true"></span><strong>自媒体封面工作台</strong></div>
+  <nav class="steps" aria-label="创作工作区"><button type="button" data-go="plan">标题策划</button><button type="button" data-go="generate" aria-current="page">生成封面</button><button type="button" data-go="edit">编辑</button></nav>
+  <div class="site-links"><span class="service"><i></i>本地排版</span><a class="quiet" href="./library.html">原资产库</a><button class="quiet" id="downloads">下载与交接</button></div>
 </header>
-
-<nav>
-  <button class="active" onclick="switchTab('tab1', this)">Tab 1 · 阶段一路由与进攻起标台</button>
-  <button onclick="switchTab('tab2', this)">Tab 2 · 文本硬查与独立盲审锁字台</button>
-  <button onclick="switchTab('tab3', this)">Tab 3 · 阶段二垫图 DNA 与双轨出图台</button>
-  <button onclick="switchTab('tab4', this)">Tab 4 · 18 风格库与 30 秒改标差分</button>
-</nav>
-
 <main>
-  <!-- TAB 1 -->
-  <section id="tab1" class="panel active">
-    <div class="grid2">
-      <div class="box">
-        <h2>Step 1–2 · 行业建卡 + 8 平台入口 × 商业目标 × 17 结构家族</h2>
-        <div class="row3">
-          <div>
-            <label for="selTrack">行业数据包（共享口播 6 行业）</label>
-            <select id="selTrack" onchange="loadTrackDefaults()"></select>
-          </div>
-          <div>
-            <label for="selEvidence">证据等级（主张边界）</label>
-            <select id="selEvidence" onchange="onRouteChange()">
-              <option value="L1">L1 趋势研究</option>
-              <option value="L2">L2 样机/原型示意</option>
-              <option value="L3" selected>L3 实测/打样/实景</option>
-              <option value="L4">L4 评审/小批试单</option>
-              <option value="L5">L5 正式成交/复购</option>
-            </select>
-          </div>
-          <div>
-            <label for="inpRenderTrack">默认推荐出图轨</label>
-            <input id="inpRenderTrack" readonly style="background:#F1F5F9;font-weight:700;">
-          </div>
-        </div>
-        <div class="row3">
-          <div>
-            <label for="selPlatform">① 发布平台入口（8 选 1）</label>
-            <select id="selPlatform" onchange="onRouteChange()"></select>
-          </div>
-          <div>
-            <label for="selGoal">② 商业目标（4 选 1）</label>
-            <select id="selGoal" onchange="onRouteChange()"></select>
-          </div>
-          <div>
-            <label for="selLayout">③ 封面结构家族（17 选 1）</label>
-            <select id="selLayout" onchange="onRouteChange()"></select>
-          </div>
-        </div>
-        <div id="conflictBox"></div>
-        <div id="hookPreview" class="alert alert-info" style="font-size:12.5px;"></div>
-        <label for="txtFact">《1 页事实卡》（已自动加载行业真相与本周热词，可补充当轮真实素材）</label>
-        <textarea id="txtFact" maxlength="24000" style="min-height:175px;"></textarea>
-        <button class="btn" onclick="buildWriterPrompt()">一键拼装「阶段一进攻起标 Prompt」</button>
-        <div class="handoff-tools">
-          <button class="btn btn-sec" type="button" id="exportSkillRequest">下载 Skill 请求 JSON</button>
-          <div><label for="importSkillResult">导入 Skill 结果 JSON</label><input id="importSkillResult" type="file" accept=".json,application/json"></div>
-        </div>
-        <p class="sub" role="status" id="handoffStatus"></p>
+<section id="screen-plan" aria-labelledby="title-plan" hidden>
+  <div class="page-head"><div><h1 id="title-plan" tabindex="-1">标题策划</h1><p>整理证据和发布入口，比较三组标题，再经独立审读与人工确认锁字。</p></div><button class="secondary" id="load-example">载入标题示例</button></div>
+  <div class="copy-grid">
+    <div class="panel brief">
+      <div class="panel-top"><h2>任务简报</h2><span class="id-label" id="plan-asset"></span></div>
+      <div class="fields">
+        <label class="field">行业赛道<select id="selTrack"></select></label>
+        <label class="field">发布入口<select id="selPlatform"></select></label>
+        <label class="field">商业目标<select id="selGoal"></select></label>
+        <label class="field">证据等级<select id="selEvidence"><option value="L1">L1 · 趋势研究</option><option value="L2">L2 · 样机 / 原型</option><option value="L3" selected>L3 · 实测 / 打样 / 实景</option><option value="L4">L4 · 评审 / 小批试单</option><option value="L5">L5 · 正式成交 / 复购</option></select></label>
+        <label class="field full">信息结构<select id="selLayout"></select></label>
+        <label class="field full">事实卡与本轮证据<textarea id="txtFact" rows="11" maxlength="24000"></textarea></label>
       </div>
-      <div class="box">
-        <h2>进攻起标脑 Prompt（System 1 · 带入两条最相关改标差分）</h2>
-        <pre id="outWriterPrompt">点击左侧按钮生成可直接粘贴给起标模型的纯净 Prompt...</pre>
-        <button class="btn btn-ok" onclick="copyPre('outWriterPrompt')">复制进攻起标 Prompt</button>
+      <p class="help status-line" id="conflictBox" role="status"></p>
+      <div class="brief-actions"><button id="buildWriter" class="primary">整理本轮资料</button><button class="secondary" id="exportSkillRequest">下载 Skill 请求 JSON</button><label class="file-button">导入 Skill 结果 JSON<input id="importSkillResult" type="file" accept=".json,application/json"></label></div>
+      <p class="help status-line" id="handoffStatus" role="status"></p>
+      <details class="stage-details source-note" id="writer-details"><summary>查看起标 Prompt</summary><pre id="outWriterPrompt"></pre><button data-copy="outWriterPrompt" class="quiet">复制起标 Prompt</button></details>
+    </div>
+    <div class="panel proposals">
+      <div class="panel-top"><h2>标题方案</h2><span id="proof-chip" class="chip"></span></div>
+      <div id="candidate-list" class="candidate-list"></div>
+      <details class="stage-details" id="candidate-details"><summary>填写三组候选与点击理由</summary><div id="proposal-inputs"></div></details>
+      <div class="selected-fields fields"><label class="field">待确认主标题<input id="chkMain" maxlength="90"></label><label class="field">待确认副标题<input id="chkSub" maxlength="120"></label></div>
+      <div class="actions decision-panel"><button class="secondary" id="gate-copy">硬门禁与盲审指令</button><button class="quiet" id="use-title-draft">用作排版草稿</button></div>
+      <p class="help status-line" id="hardGateResult" role="status"></p>
+      <details class="stage-details source-note" id="judge-details"><summary>独立盲审与评分</summary><pre id="outJudgePrompt"></pre><button data-copy="outJudgePrompt" class="quiet">复制独立盲审 Prompt</button></details>
+      <div class="decision-panel control-stack">
+        <h3>审读与确认</h3>
+        <label class="field">独立审读记录或依据<textarea id="reviewEvidence" rows="2" maxlength="1000" placeholder="记录盲读复述、三视角、首选和六题结果"></textarea></label>
+        <label class="help"><input type="checkbox" class="tick" id="confirmReview">我已核对独立审读结果，并确认这组主副标题</label>
+        <div class="actions"><button class="primary" id="lock-title">人审锁字并去出图</button><button class="quiet" id="export-lock" disabled>下载确认凭证</button></div>
+        <p class="help status-line" id="lockStatus" role="status"></p>
       </div>
     </div>
-  </section>
-
-  <!-- TAB 2 -->
-  <section id="tab2" class="panel">
-    <div class="grid2">
-      <div class="box">
-        <h2>Step 3 · 0 AI 文本硬门禁秒检（与 cover_hard_gate.py 100% 同源）</h2>
-        <div class="row2">
-          <div>
-            <label>待检主标题（A/B/C 视觉 <=18 汉字宽）</label>
-            <input id="chkMain" placeholder="粘贴候选主标题...">
-          </div>
-          <div>
-            <label>待检副标题（重复率 <=45%）</label>
-            <input id="chkSub" placeholder="粘贴候选副标题...">
-          </div>
+  </div>
+</section>
+<section id="screen-generate" aria-labelledby="title-generate">
+  <div class="page-head"><div><h1 id="title-generate" tabindex="-1">生成封面</h1><p>上传一张或多张图片，按所选风格、信息结构和构图生成可编辑草稿。</p></div><button class="secondary" id="load-cover-example">载入出图示例</button></div>
+  <div class="studio-grid">
+    <aside class="panel sidebar style-panel">
+      <div class="panel-top"><h2>风格库</h2><div class="canvas-tools"><span id="style-count" class="id-label"></span><button class="quiet" id="new-style" aria-label="导入参考风格">＋</button></div></div>
+      <div class="tabs" id="library-tabs" aria-label="资产类型"><button class="quiet" data-library="styles" aria-pressed="true">视觉风格</button><button class="quiet" data-library="structures" aria-pressed="false">信息结构</button><button class="quiet" data-library="layouts" aria-pressed="false">构图实例</button><button class="quiet" data-library="favorites" aria-pressed="false">收藏</button></div>
+      <label class="sr-only" for="style-search">搜索风格</label><input class="search" id="style-search" type="search" placeholder="搜索风格">
+      <label class="field tag-filter">按标签查看<select id="style-filter"><option value="">全部标签</option><option value="V1_GPT_DIRECT_REF">V1 · 垫图直出</option><option value="V2_BLANK_BG_OVERLAY">V2 · 底图压字</option></select></label>
+      <p class="help" id="catalog-meta"></p><div id="style-library" class="style-library"></div>
+    </aside>
+    <div class="studio-center">
+      <div class="panel art-panel"><div class="canvas-bar"><h2>素材排版</h2><button class="quiet" id="clear-source" hidden>移除当前素材</button></div>
+        <div class="art-stage original-stage" id="source-drop">
+          <div class="empty-state" id="source-empty"><span class="placeholder-icon" aria-hidden="true">↑</span><strong>上传目标图片</strong><p class="help">点击选择或拖入 PNG、JPG、WebP</p><label class="file-button">选择图片<input id="upload-b" type="file" multiple accept="image/png,image/jpeg,image/webp"></label></div>
+          <canvas id="b-media-canvas" aria-label="素材排版画布，可以拖动选中素材" hidden></canvas>
         </div>
-        <label for="chkCandidates">粘贴 A / B / C 三组候选完整文案（用于生成独立盲审 Prompt）</label>
-        <textarea id="chkCandidates" style="min-height:175px;" placeholder="把起标脑产出的 A / B / C 三组方案粘贴到这里..."></textarea>
-        <button class="btn" onclick="runHardGateUI()">运行代码硬查 + 生成独立盲审 Prompt</button>
-        <label class="confirmation"><input type="checkbox" id="confirmReview">该组主副标题已通过独立盲审并由我确认</label>
-        <button class="btn btn-teal" onclick="lockCopyToPhase2()">人审确认 → 锁字（LOCKED_COPY）送入阶段二</button>
-        <div id="hardGateResult"></div>
+        <div id="media-controls" class="media-controls" hidden><div id="media-list" class="tabs"></div><div class="line-actions"><button class="quiet" id="back-layer">下移一层</button><button class="quiet" id="front-layer">上移一层</button><label class="field grow">素材尺寸<input id="media-scale" type="range" min="18" max="160" value="100"></label></div></div>
+        <div class="art-foot"><span id="asset-name">尚未上传</span><span id="image-dims"></span></div>
       </div>
-      <div class="box">
-        <h2>Step 4 · 独立盲审裁判脑 Prompt（请务必新开无历史空白会话运行！）</h2>
-        <pre id="outJudgePrompt">点击左侧按钮生成盲读复述 + 三视角 + 正反序 3 选 1 + 动态 6 题是非 Prompt...</pre>
-        <button class="btn btn-ok" onclick="copyPre('outJudgePrompt')">复制独立盲审 Prompt</button>
-      </div>
+      <details class="panel result-drawer" id="results-drawer" open><summary>生成结果 <span id="batch-count" class="id-label">0 张</span></summary><p id="batch-status" class="help status-line" role="status"></p><div id="result-grid" class="result-grid"></div></details>
     </div>
-  </section>
-
-  <!-- TAB 3 -->
-  <section id="tab3" class="panel">
-    <div class="grid2">
-      <div class="box">
-        <h2>Step 5–6 · 阶段二 GPT 垫图 + 风格 DNA + V1/V2 双轨出图编译</h2>
-        <div class="row2">
-          <div>
-            <label for="p2Main">锁定主标题（LOCKED_COPY · 只读契约）</label>
-            <input id="p2Main" readonly placeholder="从阶段一人审锁字传入">
-          </div>
-          <div>
-            <label for="p2Sub">锁定副标题（LOCKED_COPY · 只读契约）</label>
-            <input id="p2Sub" readonly placeholder="从阶段一人审锁字传入">
-          </div>
-        </div>
-        <div class="row2">
-          <div>
-            <label for="selStyle">参考风格选择（18 套预设或自定义垫图）</label>
-            <select id="selStyle"></select>
-          </div>
-          <div>
-            <label for="selRenderMode">双轨出图模式（自动按结构家族推荐，可切换）</label>
-            <select id="selRenderMode">
-              <option value="AUTO">自动路由（推荐：文字密集自动切 V2 零乱码）</option>
-              <option value="V1_GPT_DIRECT_REF">强制 Track V1：GPT 垫图端到端直出</option>
-              <option value="V2_BLANK_BG_OVERLAY">强制 Track V2：GPT 出无字留白底图 + 程序压字</option>
-            </select>
-          </div>
-        </div>
-        <label for="p2Subject">本轮主视觉主体描述（真实作品 / 实景 / 商品 / 界面）</label>
-        <input id="p2Subject" placeholder="例如：北美客户婴童浴巾真实印花打样特写，自然柔光，右侧留白放文字">
-        <div id="safeZoneBox" class="alert alert-info" style="font-size:12.5px;"></div>
-        <button class="btn" onclick="compilePhase2Prompt()">一键编译「阶段二双轨出图 Prompt + 独立视觉质检 Prompt」</button>
-        <button class="btn btn-sec" onclick="showDnaExtractor()">复制「参考图 DNA 只读拆解器 Prompt」</button>
+    <aside class="panel sidebar input-panel">
+      <div class="panel-top"><h2>生成设置</h2><span id="approved-badge" class="chip">排版草稿</span></div>
+      <div class="actions"><button id="use-approved" class="secondary">使用已定稿独立出图</button><button id="start-layout-draft" class="quiet">开始排版草稿</button><label class="file-button">导入确认凭证<input id="decision-b-import" type="file" accept=".json,application/json"></label></div>
+      <p class="help status-line" id="approved-visual" role="status"></p>
+      <div class="control-stack">
+        <label class="field">主标题 *<textarea id="p2Main" rows="2" maxlength="90" placeholder="可直接输入主标题"></textarea></label>
+        <label class="field">副标题（可留空）<textarea id="p2Sub" rows="2" maxlength="120" placeholder="补充对象、方法或范围"></textarea></label>
+        <div class="fields"><label class="field">封面比例<select id="ratio"><option>3:4</option><option>4:5</option><option>1:1</option><option>9:16</option><option>16:9</option></select></label><label class="field">发布平台<select id="b-platform"><option value="">未指定</option></select></label></div>
+        <label class="field">生成数量<input id="generation-count" type="number" min="1" max="12" placeholder="默认：每种风格 1 张"></label>
+        <label class="field">制作链路<select id="selRenderMode"><option value="AUTO">按信息结构推荐</option><option value="V1_GPT_DIRECT_REF">V1 · GPT 垫图直出</option><option value="V2_BLANK_BG_OVERLAY">V2 · 无字底图＋程序压字</option></select></label>
+        <p class="help" id="safe-note"></p>
+        <details class="stage-details" id="phase2-details"><summary>风格 DNA 与外部出图指令</summary><label class="field">主视觉与构图要求<textarea id="p2Subject" rows="2" maxlength="320" placeholder="例如：保留产品轮廓，右侧留出标题区域"></textarea></label><p id="dna-status" class="help"></p><div class="actions"><button class="secondary" id="compile-prompt">编译当前轨道 Prompt</button><button class="quiet" data-copy="outPhase2Prompt">复制出图指令</button></div><pre id="outPhase2Prompt" hidden></pre></details>
       </div>
-      <div class="box">
-        <h2>编译输出：GPT 垫图出图指令（含安全区 &amp; 禁抄黑名单）</h2>
-        <pre id="outPhase2Prompt">点击左侧按钮编译同风格封面出图 Prompt...</pre>
-        <button class="btn btn-ok" onclick="copyPre('outPhase2Prompt')">复制双轨出图 Prompt</button>
-        <button class="btn btn-teal" onclick="copyPre('outVisualJudge')">复制独立视觉质检 5 题 Prompt</button>
-        <pre id="outVisualJudge" style="display:none;"></pre>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 4 -->
-  <section id="tab4" class="panel">
-    <div class="grid2">
-      <div class="box">
-        <h2>30 秒沉淀「人工改标差分」→ 追加进 corpus/cover_edit_pairs.jsonl</h2>
-        <label for="diffBad">AI 烂主副标原句</label>
-        <textarea id="diffBad" style="min-height:65px;" placeholder="粘贴 AI 写的教材腔/空洞主副标题..."></textarea>
-        <label for="diffGood">人工改好的高点击主副标</label>
-        <textarea id="diffGood" style="min-height:65px;" placeholder="粘贴你亲手改锋利的主副标题..."></textarea>
-        <label for="diffReason">一句话改因</label>
-        <input id="diffReason" placeholder="例如：砍掉4步检查作业副标，换成具体品类与客单结果">
-        <button class="btn" onclick="makeDiffJsonl()">生成标准 JSONL 记录</button>
-        <pre id="outDiffJsonl" style="margin-top:12px; min-height:80px;"></pre>
-        <button class="btn btn-sec" onclick="copyPre('outDiffJsonl')">复制 JSONL 追加进仓库</button>
-      </div>
-      <div class="box">
-        <h2>14 组纯文本盲测基准（8 金标 PASS + 6 失败标 BLOCK）</h2>
-        <div id="corpusList"></div>
-      </div>
-    </div>
-    <div class="box">
-      <h2>库 4 · 18 套通用视觉风格 DNA 预设速览（源自旧库清洗升级）</h2>
-      <div id="stylesGrid" class="grid3"></div>
-    </div>
-  </section>
+      <div class="vertical-actions"><button class="primary" id="generate-cover">生成排版草稿</button><label class="file-button">添加素材<input id="upload-replace" type="file" multiple accept="image/png,image/jpeg,image/webp"></label></div>
+    </aside>
+  </div>
+</section>
+<section id="screen-edit" aria-labelledby="title-edit" hidden>
+  <div class="page-head"><div><h1 id="title-edit" tabindex="-1">编辑</h1><p>选一张封面，在右侧编辑图层，检查后导出。</p></div><div class="actions"><label class="file-button">导入配方<input id="import-recipe" type="file" accept=".json,application/json"></label><button data-go="generate" class="secondary">返回生成封面</button></div></div>
+  <div class="panel empty-state no-results" id="edit-empty"><strong>还没有待编辑的封面</strong><button class="primary" id="load-editor-sample">加载可编辑示例</button></div>
+  <div class="studio-grid edit-grid" id="edit-workspace" hidden>
+    <aside class="panel sidebar result-list-panel"><div class="panel-top"><h2>创作结果</h2><span id="filtered-count" class="id-label"></span></div><label for="c-search" class="sr-only">搜索创作结果</label><input type="search" id="c-search" placeholder="搜索标题或编号"><div id="c-result-list" class="c-result-list"></div></aside>
+    <div class="panel art-panel"><div class="canvas-bar"><h2>实时画布 <span class="chip" id="editor-origin"></span></h2><div class="canvas-tools"><button id="toggle-safe" aria-pressed="false" class="quiet">排版边界</button><span class="canvas-spec" id="spec-c"></span></div></div><div class="art-stage"><div class="art-frame"><canvas id="canvas-c" aria-label="实时封面画布，可以拖动选定图层"></canvas></div></div><div class="art-foot"><span id="layout-check"></span><button class="quiet" id="export-qa">下载检查记录</button><button class="primary" id="export-png">下载 PNG</button></div></div>
+    <aside class="panel sidebar controls"><div class="panel-top"><h2>图层与配方</h2><span class="id-label" id="cover-version"></span></div><div class="layers" id="layers"><button data-layer="main" aria-pressed="true">主标题</button><button data-layer="sub" aria-pressed="false">副标题</button><button data-layer="image" aria-pressed="false">图片</button><button data-layer="background" aria-pressed="false">背景</button></div><div class="recipe-actions"><button class="link-btn" id="download-recipe">下载配方</button><button class="link-btn" id="undo-edit" disabled>撤回修改</button></div><div id="inspector" class="control-stack inspector-head"></div><details class="stage-details baseline-box" id="visual-checks"><summary>视觉验收</summary><div id="visual-questions" class="checks"></div><div class="actions"><button class="quiet" data-copy="outVisualJudge">复制独立视觉审读 Prompt</button></div><pre id="outVisualJudge" hidden></pre></details></aside>
+  </div>
+</section>
 </main>
-
-<script src="./data-bundle.js"></script>
-<script>
-const KB = window.COVER_KB;
-const field = id => document.getElementById(id);
-const routeFields = { track: 'selTrack', platform: 'selPlatform', goal: 'selGoal', layout: 'selLayout', evidence: 'selEvidence' };
-let activeAsset = null;
-let lockedCopy = null;
-
-function invalidateLock() {
-  lockedCopy = null;
-  field('confirmReview').checked = false;
-  field('p2Main').value = '';
-  field('p2Sub').value = '';
-  field('outPhase2Prompt').textContent = '待阶段一硬门禁、独立盲审和人审锁字。';
-  field('outVisualJudge').textContent = '';
-}
-
-function loadExample() {
-  const asset = new URLSearchParams(location.search).get('asset');
-  const example = KB.corpus.golden.find(item => item.id === asset);
-  const diff = KB.corpus.editPairs.find(item => item.human_good_cover.includes(example?.cover_main ?? '\0'));
-  if (!example || !diff) return;
-  activeAsset = example.id;
-  field('selTrack').value = example.track;
-  field('selPlatform').value = example.platform;
-  field('selGoal').value = example.goal;
-  field('selLayout').value = diff.layout;
-  if (asset === 'GOLD-01') field('selEvidence').value = 'L5';
-  field('chkMain').value = example.cover_main;
-  field('chkSub').value = example.cover_sub;
-  loadTrackDefaults();
-  field('handoffStatus').textContent = `已载入 ${asset} 的事实卡与原始候选。锁字需在阶段一确认。`;
-}
-
-function exportSkillRequest() {
-  const fact_card = field('txtFact').value;
-  if (!fact_card.trim() || fact_card.length > 24000) {
-    field('handoffStatus').textContent = '请填写 1 至 24000 个字符的事实卡。';
-    return;
-  }
-  const request = { schema: 'social-cover-studio-v3/workbench-request', version: 1,
-    asset_id: activeAsset, route: getRoute(), fact_card };
-  const url = URL.createObjectURL(new Blob([JSON.stringify(request, null, 2) + '\n'], { type: 'application/json' }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'workbench-request.json';
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  field('handoffStatus').textContent = '已导出当前路由与事实卡。';
-}
-
-async function importSkillResult(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-  try {
-    if (file.size > 250000) throw Error('文件超出 250 KB。');
-    const result = JSON.parse(await file.text());
-    const ready = result.status === 'READY';
-    if (result.schema !== 'social-cover-studio-v3/skill-result' || result.version !== 1 ||
-        (!ready && result.status !== 'BLOCKED_BY_CONFLICT') ||
-        typeof result.fact_card !== 'string' || result.fact_card.length > 24000 ||
-        (result.asset_id != null && typeof result.asset_id !== 'string') ||
-        (ready && typeof result.rendered_phase1_writer_prompt !== 'string') ||
-        !Object.entries(routeFields).every(([name, id]) =>
-          [...field(id).options].some(option => option.value === result.route?.[name]))) {
-      throw Error('请选择本项目 Skill 返回的版本 1 JSON。');
-    }
-    invalidateLock();
-    activeAsset = result.asset_id ?? null;
-    const example = KB.corpus.golden.find(item => item.id === activeAsset);
-    field('chkMain').value = example?.cover_main ?? '';
-    field('chkSub').value = example?.cover_sub ?? '';
-    field('chkCandidates').value = '';
-    field('hardGateResult').textContent = '';
-    field('outJudgePrompt').textContent = '待本轮标题硬门禁。';
-    for (const [name, id] of Object.entries(routeFields)) field(id).value = result.route[name];
-    field('txtFact').value = result.fact_card;
-    onRouteChange();
-    field('outWriterPrompt').textContent = ready ? result.rendered_phase1_writer_prompt : '路由冲突，请查看提示并调整。';
-    field('handoffStatus').textContent = ready ? `已导入 Skill 编译结果${activeAsset ? ' · ' + activeAsset : ''}。` : '已导入冲突结果。';
-  } catch (error) {
-    field('handoffStatus').textContent = `导入失败：${error.message}`;
-  } finally {
-    event.target.value = '';
-  }
-}
-
-function switchTab(id, btn) {
-  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  if (btn) btn.classList.add('active');
-}
-
-function init() {
-  document.getElementById('metaStats').textContent =
-    `V${KB.version} | ${Object.keys(KB.tracks).filter(id => !id.startsWith('_')).length} 赛道 | ${KB.styles18.styles.length} 风格DNA | ${KB.corpus.golden.length} 金标 / ${KB.corpus.negative.length} 反例`;
-
-  const fill = (id, arr, fn) => {
-    document.getElementById(id).innerHTML = arr.map(x => `<option value="${x.id}">${fn(x)}</option>`).join('');
-  };
-  fill('selTrack', Object.values(KB.tracks).filter(x => !x.id.startsWith('_')), x => x.id);
-  fill('selPlatform', KB.platforms8.platforms, x => `${x.id} · ${x.name} (${x.ratio})`);
-  fill('selGoal', KB.platforms8.goals, x => `${x.id} · ${x.name}`);
-  fill('selLayout', KB.layouts17.families, x => `${x.id} · ${x.name}`);
-  document.getElementById('selStyle').innerHTML =
-    `<option value="CUSTOM_REF">CUSTOM_REF · 使用我上传的自有参考垫图（推荐）</option>` +
-    KB.styles18.styles.map(s => `<option value="${s.id}">${s.id} · ${s.name}（${s.mood}）</option>`).join('');
-
-  loadTrackDefaults();
-  renderCorpusAndStyles();
-  loadExample();
-  field('exportSkillRequest').addEventListener('click', exportSkillRequest);
-  field('importSkillResult').addEventListener('change', importSkillResult);
-  for (const id of Object.values(routeFields)) field(id).addEventListener('change', () => {
-    invalidateLock();
-    if (id === 'selTrack' || id === 'selPlatform' || id === 'selGoal') activeAsset = null;
-  });
-  for (const id of ['chkMain', 'chkSub', 'chkCandidates', 'txtFact']) field(id).addEventListener('input', invalidateLock);
-}
-
-function getRoute() {
-  return {
-    track: document.getElementById('selTrack').value,
-    platform: document.getElementById('selPlatform').value,
-    goal: document.getElementById('selGoal').value,
-    layout: document.getElementById('selLayout').value,
-    evidence: document.getElementById('selEvidence').value
-  };
-}
-
-function loadTrackDefaults() {
-  const tr = KB.tracks[document.getElementById('selTrack').value];
-  const kws = (tr.external_data.hot_keywords || []).join('、');
-  const qs = (tr.external_data.real_buyer_questions || []).join(' / ');
-  document.getElementById('txtFact').value = `${tr.fact_sheet.trim()}\n\n【本周外部热词与客户原问】\n热词：${kws}\n原问：${qs}`;
-  onRouteChange();
-}
-
-function onRouteChange() {
-  const r = getRoute();
-  const lObj = KB.layouts17.families.find(x => x.id === r.layout) || KB.layouts17.families[0];
-  document.getElementById('inpRenderTrack').value =
-    lObj.default_track === 'V2_BLANK_BG_OVERLAY' ? 'Track V2（无字底图 + 程序压字）' : 'Track V1（GPT 垫图直出 + OCR 兜底）';
-
-  const hits = KB.platforms8.conflict_rules.filter(rule => {
-    const w = rule.when;
-    if (w.platform && w.platform !== r.platform) return false;
-    if (w.platform_in && !w.platform_in.includes(r.platform)) return false;
-    if (w.goal && w.goal !== r.goal) return false;
-    if (w.layout && w.layout !== r.layout) return false;
-    if (w.layout_in && !w.layout_in.includes(r.layout)) return false;
-    if (w.evidence_in && !w.evidence_in.includes(r.evidence)) return false;
-    return true;
-  });
-
-  const cbox = document.getElementById('conflictBox');
-  cbox.innerHTML = hits.length
-    ? hits.map(h => `<div class="alert ${h.level==='BLOCK'?'alert-danger':'alert-warn'}"><strong>[${h.id} · ${h.level}]</strong> ${h.message}</div>`).join('')
-    : `<div class="alert alert-ok">✓ 3 维封面路由无冲突，可进入进攻起标。</div>`;
-
-  const hooks = KB.coverMenu.headline_hooks.filter(h => h.goals.includes(r.goal)).slice(0, 3);
-  document.getElementById('hookPreview').innerHTML =
-    `<strong>本轮已自动匹配封面钩子与 V4 原则：</strong><br>• 钩子：${hooks.map(h => `${h.name}（${h.example}）`).join(' / ')}`;
-
-  const z = KB.safeZones.platforms[r.platform];
-  document.getElementById('safeZoneBox').innerHTML = z ?
-    `<strong>当前平台安全区（${r.platform} · ${z.aspect} · ${z.canvas}）：</strong><br>` +
-    `安全框：${JSON.stringify(z.safe_box)} ｜ 严禁侵入：${z.avoid_zones.map(a => a.name).join('；')}` : '该入口的阶段二安全区尚无入库坐标。';
-
-  return hits.some(h => h.level === 'BLOCK');
-}
-
-function retrieveTopDiffs(r, k = 2) {
-  return [...KB.corpus.editPairs]
-    .map(p => ({ score: (p.track===r.track?3:0)+(p.goal===r.goal?2:0)+(p.platform===r.platform?1:0)+(p.layout===r.layout?1:0), item: p }))
-    .sort((a, b) => b.score - a.score)
-    .slice(0, k).map(x => x.item);
-}
-
-function buildWriterPrompt() {
-  if (onRouteChange()) { alert('存在 BLOCK 级策略冲突，请先调整目标/结构/证据等级！'); return; }
-  const r = getRoute();
-  const p = KB.platforms8.platforms.find(x => x.id === r.platform);
-  const g = KB.platforms8.goals.find(x => x.id === r.goal);
-  const l = KB.layouts17.families.find(x => x.id === r.layout);
-  const hooks = KB.coverMenu.headline_hooks.filter(h => h.goals.includes(r.goal)).slice(0, 3);
-  const guide =
-    `- 平台规格（${p.name} ${p.ratio}）：${p.guide}\n` +
-    `- 商业目标（${g.name}）：${g.slot}\n` +
-    `- 结构家族（${l.id} ${l.name}）：${l.purpose}\n` +
-    `- 推荐钩子：${hooks.map(h => `${h.name}(${h.example})`).join(' / ')}\n` +
-    `- 封面 V4 原则：${KB.coverMenu.cover_title_v4_principles.slice(0, 4).join('；')}`;
-
-  const diffs = retrieveTopDiffs(r, 2).map(d =>
-    `[${d.id}] 烂标：${d.ai_bad_cover}\n好标：${d.human_good_cover}\n改因：${d.delta_reason}`
-  ).join('\n\n');
-
-  const out = KB.prompts.writer
-    .replace('{{track}}', r.track).replace('{{platform}}', p.name).replace('{{ratio}}', p.ratio)
-    .replace('{{goal}}', g.name).replace('{{layout}}', `${l.id} ${l.name}`)
-    .replace('{{evidence_level}}', r.evidence).replace('{{fact_card}}', document.getElementById('txtFact').value)
-    .replace('{{template_and_hooks}}', guide).replace('{{edit_pairs}}', diffs);
-  document.getElementById('outWriterPrompt').textContent = out;
-}
-
-function visualCjkLen(s) {
-  let n = 0;
-  for (const ch of (s || '').trim()) n += ch.charCodeAt(0) < 128 ? 0.5 : 1;
-  return n;
-}
-
-function calcOverlapRatio(a, b) {
-  const clean = s => new Set((s || '').match(/[\u4e00-\u9fffA-Za-z0-9]/g) || []);
-  const sa = clean(a), sb = clean(b);
-  if (!sa.size || !sb.size) return 0;
-  let inter = 0;
-  sa.forEach(ch => { if (sb.has(ch)) inter++; });
-  return inter / (sa.size + sb.size - inter);
-}
-
-function runHardGateUI() {
-  const r = getRoute();
-  const main = (document.getElementById('chkMain').value || '').trim();
-  const sub = (document.getElementById('chkSub').value || '').trim();
-  const combined = `${main} ${sub}`;
-  const hg = KB.hardGate;
-  const v = [];
-  if (!main) v.push('主标题为空');
-  if (combined.includes(hg.need_marker)) v.push('含未补齐的 [NEED:] 占位符');
-  hg.banned_ai_tells.forEach(w => { if (combined.includes(w)) v.push(`命中 AI 味空话禁词：「${w}」`); });
-  hg.banned_direct_contact.forEach(w => { if (combined.includes(w)) v.push(`命中站外硬导流红线：「${w}」`); });
-  (hg.fake_demo_as_selling_point_patterns || []).forEach(pat => { if (new RegExp(pat).test(combined)) v.push('严禁拿虚构/模拟案例充当封面卖点'); });
-  (hg.textbook_or_homework_patterns || []).forEach(pat => { if (new RegExp(pat).test(combined)) v.push('命中教材腔或作业型副标反模式'); });
-  if (['P-XHS', 'P-DY', 'P-WX'].includes(r.platform)) {
-    const vm = visualCjkLen(main), vs = visualCjkLen(sub);
-    if (vm > hg.max_cover_main_visual_cjk) v.push(`主标题视觉超宽（${vm.toFixed(1)} > ${hg.max_cover_main_visual_cjk} 汉字宽）`);
-    if (vs > hg.max_cover_sub_visual_cjk) v.push(`副标题视觉超宽（${vs.toFixed(1)} > ${hg.max_cover_sub_visual_cjk} 汉字宽）`);
-  }
-  if (main && sub) {
-    const ratio = calcOverlapRatio(main, sub);
-    if (ratio > hg.max_subtitle_overlap_ratio) v.push(`主副标题重复率过高（${Math.round(ratio*100)}% > ${Math.round(hg.max_subtitle_overlap_ratio*100)}%）`);
-  }
-  (hg.evidence_overclaim_rules[r.evidence] || []).forEach(w => { if (combined.includes(w)) v.push(`证据等级 ${r.evidence} 禁止越级主张：「${w}」`); });
-
-  document.getElementById('hardGateResult').innerHTML = v.length
-    ? `<div class="alert alert-danger"><strong>× 文本硬门禁拦截（${v.length} 项）</strong><br>${v.map(x => '• ' + x).join('<br>')}</div>`
-    : `<div class="alert alert-ok">✓ 0 违规通过（视觉宽：主 ${visualCjkLen(main).toFixed(1)} / 副 ${visualCjkLen(sub).toFixed(1)}，重复率 ${Math.round(calcOverlapRatio(main,sub)*100)}%）。请复制右侧 Prompt 新开空白会话盲审！</div>`;
-
-  const p = KB.platforms8.platforms.find(x => x.id === r.platform);
-  const g = KB.platforms8.goals.find(x => x.id === r.goal);
-  const l = KB.layouts17.families.find(x => x.id === r.layout);
-  const qIds = [...p.q_ids, ...g.q_ids, ...l.q_ids];
-  const qLines = qIds.map((qid, i) => `${i+1}. [${qid}] ${KB.jev24.questions[qid].text}`).join('\n');
-
-  let jp = KB.prompts.blindJudge
-    .replaceAll('{{platform}}', p.name).replaceAll('{{goal}}', g.name)
-    .replaceAll('{{layout}}', `${l.id} ${l.name}`).replaceAll('{{evidence_level}}', r.evidence)
-    .replace('{{dynamic_6_questions}}', qLines);
-  jp += `\n\n## 待盲审的候选主副标题\n${document.getElementById('chkCandidates').value || (`主标题：${main}\n副标题：${sub}`)}`;
-  document.getElementById('outJudgePrompt').textContent = v.length ? '请先修复文本硬门禁的问题。' : jp;
-  return v.length === 0;
-}
-
-function lockCopyToPhase2() {
-  const m = document.getElementById('chkMain').value.trim();
-  const s = document.getElementById('chkSub').value.trim();
-  if (onRouteChange() || !runHardGateUI()) return;
-  if (!field('confirmReview').checked) {
-    field('confirmReview').focus();
-    return;
-  }
-  lockedCopy = { main: m, sub: s, route: getRoute() };
-  document.getElementById('p2Main').value = m;
-  document.getElementById('p2Sub').value = s;
-  switchTab('tab3', document.querySelectorAll('nav button')[2]);
-  compilePhase2Prompt();
-}
-
-function compilePhase2Prompt() {
-  if (!lockedCopy) return;
-  const { route: r, main, sub } = lockedCopy;
-  const lObj = KB.layouts17.families.find(x => x.id === r.layout);
-  const modeSel = document.getElementById('selRenderMode').value;
-  const track = modeSel === 'AUTO' ? lObj.default_track : modeSel;
-  const stId = document.getElementById('selStyle').value;
-  const sObj = KB.styles18.styles.find(x => x.id === stId) || { id: 'CUSTOM_REF', name: '用户上传自定义参考垫图', mood: '严格跟随用户垫图 Style DNA', color_role: '复用垫图主色/强调色角色' };
-  const z = KB.safeZones.platforms[r.platform];
-  if (!z) {
-    field('outPhase2Prompt').textContent = '该入口缺少阶段二安全区坐标。';
-    return;
-  }
-  const subj = document.getElementById('p2Subject').value.trim() || '[填写本轮真实主视觉主体]';
-  const avoid = z.avoid_zones.map(a => a.name).join('；');
-
-  let out = '';
-  if (track === 'V1_GPT_DIRECT_REF') {
-    out =
-      `【Track V1 · GPT 垫图端到端同风格出图】\n` +
-      `1. 画幅与平台：${r.platform}（${z.aspect}，${z.canvas}）。\n` +
-      `2. 参考垫图与风格 DNA（${sObj.id} ${sObj.name}）：严格复用垫图的构图重心、光影质感与色彩角色（${sObj.color_role}），气质为「${sObj.mood}」。\n` +
-      `3. 禁抄红线：绝对禁止复制参考图中的原有人物面孔、第三方品牌 Logo、水印与原图旧文字。\n` +
-      `4. 本轮主视觉主体：${subj}（关键细节不被文字遮挡）。\n` +
-      `5. 锁定逐字文案（LOCKED_COPY · 严禁增删改字）：\n   - 主标题：「${main}」\n   - 副标题：「${sub}」\n` +
-      `6. 平台安全区硬约束：全部文字必须落在安全框 ${JSON.stringify(z.safe_box)} 内，严禁侵入避让区：${avoid}。\n` +
-      `7. 质检兜底：若生成后发现任一汉字错字/乱码，请立即切换 Track V2 无字底图模式。`;
-  } else {
-    out =
-      `【Track V2 · GPT 垫图生成无字留白底图 + 程序精准压字】\n` +
-      `1. 画幅与平台：${r.platform}（${z.aspect}，${z.canvas}）。\n` +
-      `2. 参考垫图与风格 DNA（${sObj.id} ${sObj.name}）：严格复刻垫图背景纹理、光影氛围、配色角色（${sObj.color_role}）与装饰语言。\n` +
-      `3. 关键指令（NO TEXT）：画面中绝对不要生成任何汉字、字母、数字、Logo 或水印！\n` +
-      `4. 留白安全区与主体：在安全框 ${JSON.stringify(z.safe_box)} 预留高对比纯洁留白区供程序精准压字，避让区（${avoid}）仅作背景延展；主体放置：${subj}。\n` +
-      `5. 后期确定性压字契约（LOCKED_COPY）：\n   - LOCKED_MAIN: ${main}\n   - LOCKED_SUB: ${sub}`;
-  }
-  document.getElementById('outPhase2Prompt').textContent = out;
-
-  const vj = KB.prompts.visualJudge
-    .replace('{{platform}}', r.platform).replace('{{ratio}}', z.aspect)
-    .replace('{{safe_box}}', JSON.stringify(z.safe_box))
-    .replace('{{locked_main}}', main).replace('{{locked_sub}}', sub);
-  document.getElementById('outVisualJudge').textContent = vj;
-}
-
-function showDnaExtractor() {
-  navigator.clipboard.writeText(KB.prompts.dnaExtractor);
-  alert('已复制「参考图 Style DNA 只读拆解器 Prompt」，直接配垫图发给多模态模型即可！');
-}
-
-function renderCorpusAndStyles() {
-  document.getElementById('corpusList').innerHTML = [
-    ...KB.corpus.golden.map(g => `<div style="padding:8px 0;border-bottom:1px solid #E2E8F0;"><span class="pill pill-g">${g.id} PASS</span><span class="pill pill-b">${g.platform}</span><strong>${g.cover_main}</strong><div style="font-size:12.5px;color:#475569;">副标：${g.cover_sub || '（无）'}</div></div>`),
-    ...KB.corpus.negative.map(n => `<div style="padding:8px 0;border-bottom:1px solid #E2E8F0;"><span class="pill pill-r">${n.id} BLOCK (${n.user_score}分 vs 旧${n.prior_model_score}分)</span><strong>${n.cover_main}</strong><div style="font-size:12.5px;color:#991B1B;">副标：${n.cover_sub}</div></div>`)
-  ].join('');
-
-  document.getElementById('stylesGrid').innerHTML = KB.styles18.styles.map(s =>
-    `<div class="style-card"><span class="pill pill-t">${s.id}</span><span class="pill pill-b">${s.default_track==='V2_BLANK_BG_OVERLAY'?'Track V2':'Track V1'}</span><strong>${s.name}</strong><div style="margin-top:4px;color:#475569;">气质：${s.mood}<br>色彩：${s.color_role}</div></div>`
-  ).join('');
-}
-
-function makeDiffJsonl() {
-  const r = getRoute();
-  const obj = {
-    id: 'CDIFF-' + String(Date.now()).slice(-4),
-    track: r.track, platform: r.platform, goal: r.goal, layout: r.layout,
-    ai_bad_cover: document.getElementById('diffBad').value.trim(),
-    human_good_cover: document.getElementById('diffGood').value.trim(),
-    delta_reason: document.getElementById('diffReason').value.trim()
-  };
-  document.getElementById('outDiffJsonl').textContent = JSON.stringify(obj);
-}
-
-function copyPre(id) {
-  navigator.clipboard.writeText(document.getElementById(id).textContent);
-  alert('已复制到剪贴板！');
-}
-
-init();
-</script>
+<div id="status" class="toast" role="status" hidden></div>
+<dialog id="download-dialog"><div class="dialog-head"><h2>下载与交接</h2><button class="secondary" data-close="download-dialog">关闭</button></div><div class="actions toolbar-links"><a class="secondary" href="../assets/social-cover-studio-v3-skill.zip" download>下载 V3 Skill</a><a class="secondary" href="./library.html#id=GOLD-01">GOLD-01 档案</a><a class="secondary" href="https://github.com/wakazhangjiahuang/social-cover-studio-v3">GitHub</a></div><p class="help">标题策划可交换 Skill 请求和结果。生成封面可导入已锁文案。编辑可导出 PNG 与带素材的配方。</p></dialog>
+<dialog id="dna-dialog" class="style-dialog"><div class="dialog-head"><h2>导入参考风格</h2><button class="secondary" data-close="dna-dialog">关闭</button></div><p class="help">参考图只用于拆解风格。将多模态模型的结构化 Style DNA 导回本页，创作素材请在中间画布上传。</p><pre id="dnaPrompt"></pre><div class="actions"><button class="quiet" data-copy="dnaPrompt">复制 DNA 拆解指令</button><label class="file-button">导入 Style DNA JSON<input id="import-dna" type="file" accept=".json,application/json"></label></div></dialog>
+<dialog id="style-dialog" class="style-dialog"><div class="dialog-head"><h2 id="style-detail-title">风格原件</h2><button class="secondary" data-close="style-dialog">关闭</button></div><div class="style-detail-body"><img id="style-detail-image" alt="风格参考原件"><div><p id="style-detail-use" class="help"></p><div class="actions"><a id="style-original" href="#" target="_blank" rel="noopener" class="quiet">打开原图</a></div></div></div></dialog>
+<script defer src="./data-bundle.js"></script><script type="module" src="./studio.js?v=3.0-studio-20261206"></script>
 </body>
 </html>

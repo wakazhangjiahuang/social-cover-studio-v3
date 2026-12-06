@@ -25,3 +25,12 @@
 将 `skill/` 目录按 `social-cover-studio-v3` 目录名挂载到支持 Skills 的客户端，或放进使用方项目的 `.agents/skills/`。仓库外运行时用 `KB_ROOT` 指向本仓库根目录。使用 `$social-cover-studio-v3` 启动。
 
 图像生成、程序压字、真正独立的模型盲审、OCR 及发布后 CTR 由对应工具和素材完成。此仓库提供事实、判据、编译器和交接档案。
+
+## 三屏创作工作台
+
+[生成封面](https://wakazhangjiahuang.github.io/social-cover-studio-v3/workbench/#generate) · [标题策划](https://wakazhangjiahuang.github.io/social-cover-studio-v3/workbench/#plan) · [编辑](https://wakazhangjiahuang.github.io/social-cover-studio-v3/workbench/#edit)
+
+- 标题策划接 V3 路由、事实卡、三案、文本门禁、独立审读与人审锁字。原有 Skill 请求和返回 JSON 继续可导入导出。确认凭证随出图配方传递，锁字在编辑时只读。
+- 生成封面提供 18 个风格预览、17 个 V3 信息结构、三类构图、收藏和多图排版。草稿可以直接做。V1 编译后交外部图像工具，回填整图并导入实际 OCR 文案比对。V2 接收无字底图，在浏览器按锁字绘制文字层。
+- 编辑可调整文案与图层位置、字号、颜色和图片比例，支持撤回、平台安全区、视觉验收、PNG 和可二次导入的完整配方。素材与创作状态留在当前浏览器。视觉五项由人工按真实依据确认，网页显示自动几何检查与逐字比对结果。
+- 界面结构、灰蓝主题、风格参考和示例素材沿用[旧工作台](https://wakazhangjiahuang.github.io/social-cover-private-kb/abc/)的公开版本 `d29d80d5c941`。`workbench/sample.webp` 为其原演示图，仅作排版示例。`workbench/style-thumbs.webp` 按 V3 风格列表顺序整理旧站 18 张参考缩略图，风格详情各自指向原图。灰白细边和紧凑档案交互沿用技域模板思路，知识库的 OPS·SOP 搜索与目录供随手查阅。

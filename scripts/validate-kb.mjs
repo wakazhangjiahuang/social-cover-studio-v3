@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -43,6 +44,20 @@ for (const name of fs.readdirSync(tracksDir)) {
 const htmlPath = path.join(root, 'workbench/index.html');
 if (fs.existsSync(htmlPath)) {
   const html = fs.readFileSync(htmlPath, 'utf8');
+  for (const match of html.matchAll(/<script type="module" src="([^"?]+)(?:\?[^"]*)?"><\/script>/g)) {
+    const entry = path.resolve(path.dirname(htmlPath), match[1]);
+    const visited = new Set();
+    function checkModule(file) {
+      if (visited.has(file)) return;
+      visited.add(file);
+      if (!fs.existsSync(file)) { errors.push(`Missing workbench module ${file}`); return; }
+      const source = fs.readFileSync(file, 'utf8');
+      const syntax = spawnSync(process.execPath, ['--input-type=module', '--check'], { input: source, encoding: 'utf8' });
+      if (syntax.status !== 0) errors.push(`JS syntax error in ${path.relative(root, file)}: ${syntax.stderr || syntax.error}`);
+      for (const dep of source.matchAll(/\bfrom ['"](\.\/[^'"]+)['"]/g)) checkModule(path.resolve(path.dirname(file), dep[1]));
+    }
+    checkModule(entry);
+  }
   [...html.matchAll(/<script(?:[^>]*)>([\s\S]*?)<\/script>/gi)].forEach((m, idx) => {
     const code = m[1].trim();
     if (!code) return;
